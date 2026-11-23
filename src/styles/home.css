@@ -2255,6 +2255,113 @@ html.has-site-cursor .writing-sample-backdrop * {
     background 0.2s ease;
 }
 
+.portfolio-card-new {
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-new-ribbon {
+  position: absolute;
+  top: 16px;
+  right: -36px;
+  z-index: 1;
+  width: 128px;
+  padding: 0.22rem 0;
+  transform: rotate(45deg);
+  background: #e11d48;
+  color: #fff;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.portfolio-card-site,
+.portfolio-modal-site {
+  margin: 0.55rem 0 0;
+}
+
+.portfolio-card-site a,
+.portfolio-modal-site a {
+  color: var(--cyan);
+  font-size: 0.84rem;
+  text-underline-offset: 0.16em;
+}
+
+.naive-explain {
+  margin-top: 1rem;
+}
+
+.naive-explain-figure {
+  margin: 0 0 1rem;
+}
+
+.naive-explain-copy {
+  padding: 0.35rem 1.15rem 1.2rem;
+  border: 1px solid rgba(196, 196, 210, 0.38);
+  border-radius: 14px;
+  background: rgba(168, 168, 184, 0.14);
+}
+
+.naive-explain-copy > p,
+.naive-explain-section p {
+  margin: 0.85rem 0 0;
+  color: var(--text-main);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.naive-explain-section {
+  margin-top: 1.45rem;
+}
+
+.naive-explain-section .portfolio-modal-section-title {
+  color: var(--cyan);
+}
+
+.naive-explain-formula {
+  margin: 0.7rem 0 0;
+  padding: 0.55rem 0.7rem;
+  border-left: 2px solid var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.naive-explain-table-wrap {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+}
+
+.naive-explain-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.naive-explain-table th,
+.naive-explain-table td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: left;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.naive-explain-table th {
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.naive-explain a {
+  color: var(--cyan);
+}
+
 .portfolio-card-body {
   padding: 0.15rem 0 0;
 }

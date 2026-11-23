@@ -8,6 +8,7 @@ import { ISP_DESIGN_FILE, WritingPdfModal } from "../components/WritingSampleBlo
 import { ISP_MEETING_TODO_JAN13 } from "../data/ispMeetingTodoJan13";
 import { ISP_TEAM_QUESTIONS } from "../data/ispTeamQuestions";
 import { ISP_WORKBOOK_JAN17 } from "../data/ispWorkbookJan17";
+import { NaiveApplicationExplain } from "../components/NaiveApplicationExplain";
 import { PROJECT_SECTIONS } from "../data/portfolioProjects";
 
 const ISP_WORKBOOKS = {
@@ -22,8 +23,9 @@ function ProjectGrid({ projects, onOpenProject }) {
       {projects.map((project, index) => (
         <article
           key={project.id}
-          className={`portfolio-card${project.pending ? " portfolio-card-pending" : ""}`}
+          className={`portfolio-card${project.pending ? " portfolio-card-pending" : ""}${project.isNew ? " portfolio-card-new" : ""}`}
         >
+          {project.isNew ? <span className="portfolio-new-ribbon">New</span> : null}
           <div className="portfolio-card-body">
             <p className="portfolio-index">{String(index + 1).padStart(2, "0")}</p>
             {project.pending ? (
@@ -36,6 +38,13 @@ function ProjectGrid({ projects, onOpenProject }) {
               {project.role ? <span>{project.role}</span> : null}
             </div>
             <p>{project.summary}</p>
+            {project.siteUrl ? (
+              <p className="portfolio-card-site">
+                <a href={project.siteUrl} target="_blank" rel="noreferrer">
+                  {project.siteLabel ?? project.siteUrl}
+                </a>
+              </p>
+            ) : null}
             <button
               type="button"
               className="portfolio-open-btn"
@@ -155,6 +164,13 @@ function ProjectModal({ project, onClose }) {
             <p className="eyebrow">Project</p>
             <h2>{project.title}</h2>
             <p>{project.summary}</p>
+            {project.siteUrl ? (
+              <p className="portfolio-modal-site">
+                <a href={project.siteUrl} target="_blank" rel="noreferrer">
+                  {project.siteLabel ?? project.siteUrl}
+                </a>
+              </p>
+            ) : null}
           </header>
 
           {tabs.length > 0 ? (
@@ -350,7 +366,9 @@ function ProjectModal({ project, onClose }) {
                     ) : null}
                   </div>
                 </section>
-              ) : hasStoryScroll ? null : project.details ? (
+              ) : hasStoryScroll ? null : project.explain ? (
+                <NaiveApplicationExplain explain={project.explain} preview={project.preview} />
+              ) : project.details ? (
                 <section className="portfolio-modal-text">
                   <h3>Full Description</h3>
                   <p>{project.details}</p>

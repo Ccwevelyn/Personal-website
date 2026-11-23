@@ -6,11 +6,28 @@ import {
 import { CURRENCY_README_MARKDOWN, CURRENCY_SPECIAL_THOUGHTS } from "./currencyReadme.js";
 import { MY_PLAN_README_MARKDOWN } from "./myPlanReadme.js";
 import { PENDING_SECTION } from "./portfolioPending.js";
+import { NAIVE_APPLICATION_EXPLAIN } from "./naiveApplicationExplain.js";
 
 const SOFTWARE_APP_GROUP = {
   title: "Software / App",
   accentClass: "portfolio-block-violet",
   projects: [
+      {
+        id: "naive-application",
+        isNew: true,
+        title: "Naive Application",
+        format: "Web App / Multiple Criteria Analysis",
+        focus: "Master's shortlist from my own applications",
+        siteUrl: "https://naive-application.netlify.app/",
+        siteLabel: "naive-application.netlify.app",
+        preview: {
+          src: "/portfolio/naive-application/app.png",
+          alt: "Naive Application shortlist for Hong Kong, with region filters and ranking weights",
+        },
+        summary:
+          "A shortlist tool from my own master's applications. MCA from a Year 3 risk course puts ranking, labs, industry, place, and fees on one scale, with stepped rank bands instead of a smooth drop.",
+        explain: NAIVE_APPLICATION_EXPLAIN,
+      },
       {
         id: "os-cli",
         title:

@@ -126,10 +126,13 @@ export function ExperiencePanel() {
               </a>
             </p>
             <p className="beyond-body">
-              Mentoring pushed me to build Been There Notes: I put my own course notes up, and
-              others can upload theirs too. The aim is mutual help for paths I already walked, so
-              beginners hit fewer of the same walls. The site also has a contact email if someone
-              gets stuck on schoolwork or university life and wants to ask.
+              Mentoring pushed me to build Been There Notes. I put my course notes up, and others
+              can upload theirs, so beginners hit fewer of the walls I already walked into.
+            </p>
+            <p className="beyond-body">
+              It grew into a knowledge base for university life. I wrote up my graduate-school
+              applications and built an MCA university selector that weighs rankings, industries,
+              locations, and personal priorities together, not a single ranking list.
             </p>
             <p className="beyond-stat">
               <span>1,000+</span> views
