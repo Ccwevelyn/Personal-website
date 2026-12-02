@@ -361,6 +361,39 @@
   border-bottom-color: rgba(255, 154, 223, 0.7);
 }
 
+.visual-portfolio-page {
+  --ix-soft: #d7e2ea;
+  --ix-cyan: #4de8ff;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 0 2.5rem;
+}
+
+.visual-portfolio-page .story-panels-viewer {
+  width: min(640px, calc(100vw - 1.5rem));
+}
+
+.visual-portfolio-page .story-panels-scroll {
+  --story-panels-col-w: 100%;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.visual-portfolio-page .story-panels-sheet {
+  filter: none;
+}
+
+.visual-portfolio-page .story-panels-footer {
+  display: none;
+}
+
 .story-panels-modal-backdrop {
   position: fixed;
   inset: 0;
