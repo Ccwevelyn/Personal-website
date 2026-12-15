@@ -14,7 +14,7 @@ export function VisualPortfolioPage() {
 
   return (
     <main className="visual-portfolio-page" aria-label={STORY_PANELS_TITLE}>
-      <StoryPanelsViewer fill />
+      <StoryPanelsViewer />
     </main>
   );
 }
