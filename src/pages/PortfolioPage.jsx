@@ -318,7 +318,13 @@ function ProjectModal({ project, onClose }) {
                 <div className="portfolio-english-media-col">
                   <h3 className="portfolio-modal-section-title">Demo Video</h3>
                   <div className="portfolio-modal-video portfolio-english-video">
-                    <video src={project.video} controls preload="metadata" />
+                    <video
+                      src={project.video}
+                      poster={project.screenshots?.[0] || project.screenshotFigures?.[0]?.src}
+                      controls
+                      playsInline
+                      preload="none"
+                    />
                   </div>
                 </div>
                 <div className="portfolio-english-media-col">
@@ -413,7 +419,13 @@ function ProjectModal({ project, onClose }) {
                   <div className="portfolio-video-shots-split">
                     <div className="portfolio-video-shots-video">
                       <div className="portfolio-modal-video">
-                        <video src={project.video} controls preload="metadata" />
+                        <video
+                      src={project.video}
+                      poster={project.screenshots?.[0] || project.screenshotFigures?.[0]?.src}
+                      controls
+                      playsInline
+                      preload="none"
+                    />
                       </div>
                     </div>
                     <div className="portfolio-video-shots-stack">
@@ -432,7 +444,13 @@ function ProjectModal({ project, onClose }) {
                 <section className="portfolio-modal-section">
                   <h3 className="portfolio-modal-section-title">Demo Video</h3>
                   <div className="portfolio-modal-video">
-                    <video src={project.video} controls preload="metadata" />
+                    <video
+                      src={project.video}
+                      poster={project.screenshots?.[0] || project.screenshotFigures?.[0]?.src}
+                      controls
+                      playsInline
+                      preload="none"
+                    />
                   </div>
                 </section>
               ) : null}

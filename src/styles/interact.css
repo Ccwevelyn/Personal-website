@@ -362,36 +362,22 @@
 }
 
 .visual-portfolio-page {
-  --ix-soft: #d7e2ea;
-  --ix-cyan: #4de8ff;
   min-height: 100dvh;
-  display: flex;
-  justify-content: center;
-  padding: 1.25rem 0 2.5rem;
+  margin: 0;
+  background: #111;
 }
 
-.visual-portfolio-page .story-panels-viewer {
-  width: min(640px, calc(100vw - 1.5rem));
-}
-
-.visual-portfolio-page .story-panels-scroll {
-  --story-panels-col-w: 100%;
-  width: 100%;
-  min-height: 0;
-  max-height: none;
-  overflow: visible;
-  padding: 0;
+.story-panels-frame {
+  display: block;
+  width: min(440px, 92vw);
+  height: min(78dvh, 820px);
   border: 0;
-  border-radius: 0;
-  background: transparent;
+  background: #fff;
 }
 
-.visual-portfolio-page .story-panels-sheet {
-  filter: none;
-}
-
-.visual-portfolio-page .story-panels-footer {
-  display: none;
+.story-panels-frame-fill {
+  width: 100%;
+  height: 100dvh;
 }
 
 .story-panels-modal-backdrop {

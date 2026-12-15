@@ -62,7 +62,7 @@ export function VideoEssayModal({ open, onClose }) {
             poster={VIDEO_ESSAY_POSTER}
             controls
             playsInline
-            preload="metadata"
+            preload="none"
           >
             Your browser does not support embedded video.
           </video>
