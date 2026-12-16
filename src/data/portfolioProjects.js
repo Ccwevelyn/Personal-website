@@ -41,36 +41,6 @@ const SOFTWARE_APP_GROUP = {
         readmeMarkdown: APPLICATION_SKILL_README_MARKDOWN,
       },
       {
-        id: "exchange-rate",
-        title: "Exchange Rate Website",
-        format: "Frontend Fundamentals · 100% Hand-Coded",
-        focus: "Strong baseline before AI-first workflows",
-        summary:
-          "Early coursework site I built by hand in HTML, CSS, and JavaScript, before I leaned on heavier tooling.",
-        video: "/portfolio/videos/Currency_exchange.mp4",
-        modalType: "currency",
-        screenshots: [
-          "/portfolio/currency/Currency1.png",
-          "/portfolio/currency/Currency2.png",
-          "/portfolio/currency/Currency3.png",
-        ],
-        readmeMarkdown: CURRENCY_README_MARKDOWN,
-        specialThoughts: CURRENCY_SPECIAL_THOUGHTS,
-      },
-      {
-        id: "os-cli",
-        title:
-          "Operating System Simulation: Interactive Command-Line Interface Implemented with Batch Files",
-        format: "Operating Systems Coursework",
-        focus: "CLI simulation and command orchestration",
-        summary:
-          "Operating Systems coursework: common commands packed into a batch-file setup for an interactive CLI.",
-        video: "/portfolio/videos/OS.mp4",
-        screenshots: ["/portfolio/os/OS_1.png", "/portfolio/os/OS_2.png"],
-        details:
-          "Coursework for Operating Systems. I packed common commands into a batch-file setup so you get an interactive CLI with a few extra features.",
-      },
-      {
         id: "my-plan",
         title: "My Plan",
         format: "Web App / DeepSeek API · Local-First",
@@ -91,6 +61,36 @@ const SOFTWARE_APP_GROUP = {
 You start AI Planning, answer short questions (chips or chat), review a checklist of daily, weekly, and one-off tasks, confirm weekly slots if needed, then push everything onto the month view. Today & tomorrow is for doing the work: matching daily titles merge, and each day keeps its own checkoffs. Filters like Diet and General plan help you scan. Data stays in the browser; DeepSeek runs the AI when you set a key.
 
 Flows work in 中文 and English, with timeouts and JSON fallbacks, and routes for study, weight loss, social, and relationship-style goals, not only fitness.`,
+      },
+      {
+        id: "os-cli",
+        title:
+          "Operating System Simulation: Interactive Command-Line Interface Implemented with Batch Files",
+        format: "Operating Systems Coursework",
+        focus: "CLI simulation and command orchestration",
+        summary:
+          "Operating Systems coursework: common commands packed into a batch-file setup for an interactive CLI.",
+        video: "/portfolio/videos/OS.mp4",
+        screenshots: ["/portfolio/os/OS_1.png", "/portfolio/os/OS_2.png"],
+        details:
+          "Coursework for Operating Systems. I packed common commands into a batch-file setup so you get an interactive CLI with a few extra features.",
+      },
+      {
+        id: "exchange-rate",
+        title: "Exchange Rate Website",
+        format: "Frontend Fundamentals · 100% Hand-Coded",
+        focus: "Strong baseline before AI-first workflows",
+        summary:
+          "Early coursework site I built by hand in HTML, CSS, and JavaScript, before I leaned on heavier tooling.",
+        video: "/portfolio/videos/Currency_exchange.mp4",
+        modalType: "currency",
+        screenshots: [
+          "/portfolio/currency/Currency1.png",
+          "/portfolio/currency/Currency2.png",
+          "/portfolio/currency/Currency3.png",
+        ],
+        readmeMarkdown: CURRENCY_README_MARKDOWN,
+        specialThoughts: CURRENCY_SPECIAL_THOUGHTS,
       },
       {
         id: "isp-online-shopping",
