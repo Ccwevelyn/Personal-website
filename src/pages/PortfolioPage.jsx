@@ -17,6 +17,32 @@ const ISP_WORKBOOKS = {
   "meeting-todo-jan13": ISP_MEETING_TODO_JAN13,
 };
 
+function projectLinks(project, placement = "all") {
+  const links =
+    Array.isArray(project.links) && project.links.length > 0
+      ? project.links
+      : project.siteUrl
+        ? [{ href: project.siteUrl, label: project.siteLabel ?? project.siteUrl }]
+        : [];
+  if (placement === "before-screenshot") return links.filter((link) => link.beforeScreenshot);
+  if (placement === "header") return links.filter((link) => !link.beforeScreenshot);
+  return links;
+}
+
+function ProjectLinks({ project, className, placement = "all" }) {
+  const links = projectLinks(project, placement);
+  if (!links.length) return null;
+  return (
+    <p className={className}>
+      {links.map((link) => (
+        <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+          {link.label}
+        </a>
+      ))}
+    </p>
+  );
+}
+
 function ProjectGrid({ projects, onOpenProject }) {
   return (
     <div className="portfolio-grid">
@@ -38,13 +64,7 @@ function ProjectGrid({ projects, onOpenProject }) {
               {project.role ? <span>{project.role}</span> : null}
             </div>
             <p>{project.summary}</p>
-            {project.siteUrl ? (
-              <p className="portfolio-card-site">
-                <a href={project.siteUrl} target="_blank" rel="noreferrer">
-                  {project.siteLabel ?? project.siteUrl}
-                </a>
-              </p>
-            ) : null}
+            <ProjectLinks project={project} className="portfolio-card-site" />
             <button
               type="button"
               className="portfolio-open-btn"
@@ -164,13 +184,7 @@ function ProjectModal({ project, onClose }) {
             <p className="eyebrow">Project</p>
             <h2>{project.title}</h2>
             <p>{project.summary}</p>
-            {project.siteUrl ? (
-              <p className="portfolio-modal-site">
-                <a href={project.siteUrl} target="_blank" rel="noreferrer">
-                  {project.siteLabel ?? project.siteUrl}
-                </a>
-              </p>
-            ) : null}
+            <ProjectLinks project={project} className="portfolio-modal-site" placement="header" />
           </header>
 
           {tabs.length > 0 ? (
@@ -371,7 +385,25 @@ function ProjectModal({ project, onClose }) {
               ) : project.details ? (
                 <section className="portfolio-modal-text">
                   <h3>Full Description</h3>
-                  <p>{project.details}</p>
+                  {project.details
+                    .split(/\n\s*\n/)
+                    .filter((paragraph) => paragraph.trim())
+                    .map((paragraph) => (
+                      <p key={paragraph.slice(0, 48)}>{paragraph.trim()}</p>
+                    ))}
+                </section>
+              ) : null}
+
+              {projectLinks(project, "before-screenshot").length > 0 ? (
+                <section className="portfolio-shot-bridge">
+                  {projectLinks(project, "before-screenshot").map((link) => (
+                    <p key={link.href}>
+                      {link.note ? <span>{link.note}</span> : null}
+                      <a href={link.href} target="_blank" rel="noreferrer">
+                        {link.label}
+                      </a>
+                    </p>
+                  ))}
                 </section>
               ) : null}
 

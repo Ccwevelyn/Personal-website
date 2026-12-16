@@ -5,6 +5,7 @@ import {
 } from "./englishVocabReadme.js";
 import { CURRENCY_README_MARKDOWN, CURRENCY_SPECIAL_THOUGHTS } from "./currencyReadme.js";
 import { MY_PLAN_README_MARKDOWN } from "./myPlanReadme.js";
+import { APPLICATION_SKILL_README_MARKDOWN } from "./applicationSkillReadme.js";
 import { PENDING_SECTION } from "./portfolioPending.js";
 import { NAIVE_APPLICATION_EXPLAIN } from "./naiveApplicationExplain.js";
 
@@ -13,33 +14,31 @@ const SOFTWARE_APP_GROUP = {
   accentClass: "portfolio-block-violet",
   projects: [
       {
-        id: "naive-application",
+        id: "ai-driven-master-application",
         isNew: true,
-        title: "Naive Application",
-        format: "Web App / Multiple Criteria Analysis",
-        focus: "Master's shortlist from my own applications",
-        siteUrl: "https://naive-application.netlify.app/",
-        siteLabel: "naive-application.netlify.app",
-        preview: {
-          src: "/portfolio/naive-application/app.png",
-          alt: "Naive Application shortlist for Hong Kong, with region filters and ranking weights",
-        },
+        title: "AI-driven Master Application",
+        titleEn: "Reflection into a workflow",
+        format: "Cursor Skill / workflow kit",
+        focus: "A lived process turned into steps I can run again",
         summary:
-          "A shortlist tool from my own master's applications. MCA from a Year 3 risk course puts ranking, labs, industry, place, and fees on one scale, with stepped rank bands instead of a smooth drop.",
-        explain: NAIVE_APPLICATION_EXPLAIN,
-      },
-      {
-        id: "os-cli",
-        title:
-          "Operating System Simulation: Interactive Command-Line Interface Implemented with Batch Files",
-        format: "Operating Systems Coursework",
-        focus: "CLI simulation and command orchestration",
-        summary:
-          "Operating Systems coursework: common commands packed into a batch-file setup for an interactive CLI.",
-        video: "/portfolio/videos/OS.mp4",
-        screenshots: ["/portfolio/os/OS_1.png", "/portfolio/os/OS_2.png"],
-        details:
-          "Coursework for Operating Systems. I packed common commands into a batch-file setup so you get an interactive CLI with a few extra features.",
+          "While applying to several master's programmes, I looked back at how I was actually keeping track and turned that into a procedure I can run again. The skill is only the form: one folder, three blank workbooks, and rules for what comes from the official page.",
+        links: [
+          {
+            href: "https://beenthere-note.netlify.app/en/posts/2026-12-15-application-progress/",
+            label: "Article · BeenThere Notes",
+            beforeScreenshot: true,
+            note: "The walkthrough is in this article.",
+          },
+          {
+            href: "https://github.com/Ccwevelyn/AI-driven-master-application",
+            label: "github.com/Ccwevelyn/AI-driven-master-application",
+            beforeScreenshot: true,
+            note: "The skill and the blank templates are in this repo.",
+          },
+        ],
+        screenshotLayout: "stack-vertical",
+        screenshots: ["/portfolio/ai-driven-master-application/repo.png"],
+        readmeMarkdown: APPLICATION_SKILL_README_MARKDOWN,
       },
       {
         id: "exchange-rate",
@@ -57,6 +56,19 @@ const SOFTWARE_APP_GROUP = {
         ],
         readmeMarkdown: CURRENCY_README_MARKDOWN,
         specialThoughts: CURRENCY_SPECIAL_THOUGHTS,
+      },
+      {
+        id: "os-cli",
+        title:
+          "Operating System Simulation: Interactive Command-Line Interface Implemented with Batch Files",
+        format: "Operating Systems Coursework",
+        focus: "CLI simulation and command orchestration",
+        summary:
+          "Operating Systems coursework: common commands packed into a batch-file setup for an interactive CLI.",
+        video: "/portfolio/videos/OS.mp4",
+        screenshots: ["/portfolio/os/OS_1.png", "/portfolio/os/OS_2.png"],
+        details:
+          "Coursework for Operating Systems. I packed common commands into a batch-file setup so you get an interactive CLI with a few extra features.",
       },
       {
         id: "my-plan",
@@ -234,6 +246,21 @@ I prepared from that document, wrote down answers, and sent conclusions back to 
               "Unit and integration testing in the final report, with screenshots and results mapped to functional requirements.",
           },
         ],
+      },
+      {
+        id: "naive-application",
+        title: "Naive Application",
+        format: "Web App / Multiple Criteria Analysis",
+        focus: "Master's shortlist from my own applications",
+        siteUrl: "https://naive-application.netlify.app/",
+        siteLabel: "naive-application.netlify.app",
+        preview: {
+          src: "/portfolio/naive-application/app.png",
+          alt: "Naive Application shortlist for Hong Kong, with region filters and ranking weights",
+        },
+        summary:
+          "A shortlist tool from my own master's applications. MCA from a Year 3 risk course puts ranking, labs, industry, place, and fees on one scale, with stepped rank bands instead of a smooth drop.",
+        explain: NAIVE_APPLICATION_EXPLAIN,
       },
   ],
 };

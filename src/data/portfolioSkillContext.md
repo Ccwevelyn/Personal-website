@@ -59,17 +59,15 @@ Open work: better stop calibration; clearer split between human decisions and AI
 
 ## Software / App
 
-## Operating System Simulation: Interactive Command-Line Interface Implemented with Batch Files
+## AI-driven Master Application
 Section: Software / App
-ID: os-cli
+ID: ai-driven-master-application
 
-**Format:** Operating Systems Coursework
+**Format:** Cursor Skill / workflow kit
 
-**Focus:** CLI simulation and command orchestration
+**Focus:** A lived process turned into steps I can run again
 
-**Summary:** Operating Systems coursework: common commands packed into a batch-file setup for an interactive CLI.
-
-**Details:** Coursework for Operating Systems. I packed common commands into a batch-file setup so you get an interactive CLI with a few extra features.
+**Summary:** While applying to several master's programmes, I looked back at how I was actually keeping track and turned that into a procedure I can run again. The skill is only the form: one folder, three blank workbooks, and rules for what comes from the official page.
 
 
 ---
@@ -130,6 +128,21 @@ I made it in the first semester of sophomore year for a summer-program selection
 I keep it here on purpose. AI is useful for speed, but I still think you need the basics first. Skipping fundamentals and jumping straight into AI tools is a habit I do not want.
 
 The site itself is simple: no fancy frameworks, and some features are just basic pieces stacked together without a sharp user target. That is fine. It marks where I started in CS, so it stays.
+
+
+---
+
+## Operating System Simulation: Interactive Command-Line Interface Implemented with Batch Files
+Section: Software / App
+ID: os-cli
+
+**Format:** Operating Systems Coursework
+
+**Focus:** CLI simulation and command orchestration
+
+**Summary:** Operating Systems coursework: common commands packed into a batch-file setup for an interactive CLI.
+
+**Details:** Coursework for Operating Systems. I packed common commands into a batch-file setup so you get an interactive CLI with a few extra features.
 
 
 ---
@@ -370,6 +383,19 @@ Relational schema for products, images, ratings, orders, order items, users, and
 #### Testing
 Unit and integration testing in the final report, with screenshots and results mapped to functional requirements.
 
+
+
+---
+
+## Naive Application
+Section: Software / App
+ID: naive-application
+
+**Format:** Web App / Multiple Criteria Analysis
+
+**Focus:** Master's shortlist from my own applications
+
+**Summary:** A shortlist tool from my own master's applications. MCA from a Year 3 risk course puts ranking, labs, industry, place, and fees on one scale, with stepped rank bands instead of a smooth drop.
 
 
 ---

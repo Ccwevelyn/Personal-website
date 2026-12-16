@@ -2283,11 +2283,39 @@ html.has-site-cursor .writing-sample-backdrop * {
 
 .portfolio-card-site,
 .portfolio-modal-site {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
   margin: 0.55rem 0 0;
 }
 
 .portfolio-card-site a,
 .portfolio-modal-site a {
+  color: var(--cyan);
+  font-size: 0.84rem;
+  text-underline-offset: 0.16em;
+}
+
+.portfolio-shot-bridge {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.85rem;
+}
+
+.portfolio-shot-bridge p {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.portfolio-shot-bridge a {
   color: var(--cyan);
   font-size: 0.84rem;
   text-underline-offset: 0.16em;
