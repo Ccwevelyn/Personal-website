@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ReadmePreviewModal } from "../components/ReadmePreviewModal";
 import { IspModelingPanel } from "../components/IspModelingPanel";
@@ -118,6 +118,53 @@ function ReadmeLinkButton({ onClick }) {
   );
 }
 
+function ScreenshotScroller({ title, screenshots }) {
+  const scrollerRef = useRef(null);
+  const [index, setIndex] = useState(0);
+  const last = screenshots.length - 1;
+
+  function showShot(next) {
+    const scroller = scrollerRef.current;
+    const cell = scroller?.children[next];
+    if (!scroller || !cell) return;
+    scroller.scrollTo({ left: cell.offsetLeft, behavior: "smooth" });
+    setIndex(next);
+  }
+
+  return (
+    <section className="portfolio-modal-section portfolio-modal-screenshots-scroll">
+      <h3 className="portfolio-modal-section-title">Screenshots</h3>
+      <div className="portfolio-modal-shots-frame">
+        <button
+          type="button"
+          className="portfolio-shot-arrow prev"
+          aria-label="Previous screenshot"
+          disabled={index === 0}
+          onClick={() => showShot(index - 1)}
+        >
+          ‹
+        </button>
+        <div className="portfolio-modal-shots-scroll" ref={scrollerRef} role="list">
+          {screenshots.map((src, shot) => (
+            <figure key={src} className="portfolio-modal-shots-scroll-cell" role="listitem">
+              <img src={src} alt={`${title} screenshot ${shot + 1}`} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="portfolio-shot-arrow next"
+          aria-label="Next screenshot"
+          disabled={index === last}
+          onClick={() => showShot(index + 1)}
+        >
+          ›
+        </button>
+      </div>
+    </section>
+  );
+}
+
 function ProjectModal({ project, onClose }) {
   const [shotIndex, setShotIndex] = useState(0);
   const [readmeOpen, setReadmeOpen] = useState(false);
@@ -135,12 +182,14 @@ function ProjectModal({ project, onClose }) {
   const hasScreenshots = Array.isArray(project.screenshots) && project.screenshots.length > 0;
   const shotGridLayout = project.screenshotLayout === "grid-2x2";
   const shotStackLayout = project.screenshotLayout === "stack-vertical";
+  const shotScrollLayout = project.screenshotLayout === "scroll-horizontal";
   const videoShotsSplit =
     project.mediaLayout === "video-screenshots-split" && hasVideo && hasScreenshots;
   const hasCarouselShots =
     hasScreenshots &&
     !shotGridLayout &&
     !shotStackLayout &&
+    !shotScrollLayout &&
     !videoShotsSplit &&
     !hasStoryScroll;
   const shot = hasCarouselShots ? project.screenshots[shotIndex] : null;
@@ -469,7 +518,13 @@ function ProjectModal({ project, onClose }) {
                 </section>
               ) : null}
 
-              {hasScreenshots && shotStackLayout && !videoShotsSplit && !hasStoryScroll ? (
+              {hasScreenshots && shotScrollLayout && !videoShotsSplit && !hasStoryScroll ? (
+                <ScreenshotScroller
+                  key={project.id}
+                  title={project.title}
+                  screenshots={project.screenshots}
+                />
+              ) : hasScreenshots && shotStackLayout && !videoShotsSplit && !hasStoryScroll ? (
                 <section className="portfolio-modal-section portfolio-modal-screenshots-stack">
                   <h3 className="portfolio-modal-section-title">Screenshots</h3>
                   <div className="portfolio-modal-shots-stack" role="list">

@@ -36,8 +36,12 @@ const SOFTWARE_APP_GROUP = {
             note: "The skill and the blank templates are in this repo.",
           },
         ],
-        screenshotLayout: "stack-vertical",
-        screenshots: ["/portfolio/ai-driven-master-application/repo.png"],
+        video: "/portfolio/videos/application-progress-skill.mp4",
+        screenshotLayout: "scroll-horizontal",
+        screenshots: [
+          "/portfolio/ai-driven-master-application/repo.png",
+          "/portfolio/ai-driven-master-application/readme.png",
+        ],
         readmeMarkdown: APPLICATION_SKILL_README_MARKDOWN,
       },
       {

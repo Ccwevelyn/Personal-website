@@ -2614,6 +2614,63 @@ html.has-site-cursor .writing-sample-backdrop * {
   border-radius: 6px;
 }
 
+.portfolio-modal-shots-frame {
+  position: relative;
+}
+
+.portfolio-shot-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 2.15rem;
+  height: 2.15rem;
+  margin-top: -1.075rem;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  background: rgba(8, 10, 16, 0.72);
+  color: #fff;
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.portfolio-shot-arrow.prev {
+  left: 0.55rem;
+}
+
+.portfolio-shot-arrow.next {
+  right: 0.55rem;
+}
+
+.portfolio-shot-arrow:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.portfolio-modal-shots-scroll {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.portfolio-modal-shots-scroll-cell {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 0;
+  background: #fff;
+  overflow: hidden;
+}
+
+.portfolio-modal-shots-scroll-cell img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .portfolio-modal-shots-stack {
   display: grid;
   gap: 0.75rem;
