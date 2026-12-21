@@ -81,5 +81,5 @@ export const PROJECT_CLIFF = {
   title: "Want the rest of me?",
   body: "Who I am and what I keep asking are already here. The project list goes on — the careful write-ups live on the classic site, and the playful ones are longer than this scroll. If you're curious enough to ask for more: admit me. Or just write.",
   primaryLabel: "Admit me · write",
-  primaryTo: "mailto:ccwevelyncambridge@outlook.com?subject=I%20want%20to%20know%20more",
+  primaryTo: "mailto:ccwevelyn@gmail.com?subject=I%20want%20to%20know%20more",
 };

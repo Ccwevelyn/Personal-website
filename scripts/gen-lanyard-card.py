@@ -95,7 +95,7 @@ def main():
     draw.text((cx, cy), "CONTACT", fill=CONTACT_TITLE, font=font_section)
 
     rows = [
-        ("Personal email", "ccwevelyncambridge@outlook.com"),
+        ("Personal email", "ccwevelyn@gmail.com"),
         ("School email", "P2321167@mpu.edu.mo"),
         ("Phone", "+86 185 1813 8586"),
         ("LinkedIn", "linkedin.com/in/congwen-cui"),

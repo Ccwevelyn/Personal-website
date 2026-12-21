@@ -221,7 +221,7 @@ export function HomePage() {
           <div className="contact-list">
             <p>
               <span>Email</span>
-              <a href="mailto:ccwevelyncambridge@outlook.com">ccwevelyncambridge@outlook.com</a>
+              <a href="mailto:ccwevelyn@gmail.com">ccwevelyn@gmail.com</a>
             </p>
             <p>
               <span>Phone</span>
