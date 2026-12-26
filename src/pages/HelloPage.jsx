@@ -625,12 +625,13 @@ export function HelloPage() {
         </section>
       ) : null}
 
-      <section className="hello-about-block" id="hello-about" aria-labelledby="hello-about-title">
+      <section className={`hello-about-block hello-about-${lang}`} id="hello-about" aria-labelledby="hello-about-title">
         <div className="hello-about">
           <p className="hello-kicker" id="hello-about-title">
             {copy.about}
           </p>
           <p><AboutText text={helloText(HELLO_ABOUT.body, lang)} /></p>
+          {lang === "zh" ? <p><AboutText text={helloText(HELLO_ABOUT.lookingFor, lang)} /></p> : null}
         </div>
         <div className="hello-about-photo-frame">
         <img
@@ -642,9 +643,9 @@ export function HelloPage() {
           loading="lazy"
         />
         </div>
-        <div className="hello-about hello-about-continuation">
+        {lang === "en" ? <div className="hello-about hello-about-continuation">
           <p><AboutText text={helloText(HELLO_ABOUT.lookingFor, lang)} /></p>
-        </div>
+        </div> : null}
       </section>
 
       <footer className="hello-foot">

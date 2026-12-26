@@ -711,7 +711,8 @@ button.hello-project-hit {
 
 .hello-about-photo-frame {
   position: relative;
-  min-height: 0;
+  min-width: 0;
+  min-height: 280px;
   overflow: hidden;
   border-radius: 1rem;
   background: #eee;
@@ -726,9 +727,7 @@ button.hello-project-hit {
   aspect-ratio: auto;
   min-height: 0;
   object-fit: cover;
-  object-position: right center;
-  transform: scaleY(1.12);
-  transform-origin: center bottom;
+  object-position: right bottom;
   border-radius: 1rem;
   background: #eee;
 }
