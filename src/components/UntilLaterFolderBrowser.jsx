@@ -5,10 +5,6 @@ import "../styles/untilLaterFolders.css";
 const HIDDEN_FILE_NAMES = new Set(["等.docx"]);
 
 const ENGLISH_LABELS = {
-  等: "Until Later",
-  人物定妆: "Character stills",
-  等以后: "Final cut",
-  视频: "Clips",
   A约定: "A · The promise",
   B初遇: "B · First meeting",
   C每一次回家: "C · Coming home",
@@ -192,13 +188,11 @@ export function UntilLaterFolderBrowser() {
   const [browse, setBrowse] = useState(null);
   const [viewer, setViewer] = useState(null);
 
-  const lookdev = childNamed(UNTIL_LATER_ARCHIVE, "人物定妆");
-  const characterItems = (lookdev?.children ?? []).filter(
-    (item) => item.name === "人.png" || item.name === "猫.png",
-  );
-  const shotFolders = SHOT_FOLDER_NAMES.map((name) => childNamed(lookdev, name)).filter(Boolean);
-  const clipsFolder = childNamed(lookdev, "视频");
-  const finalFolder = childNamed(UNTIL_LATER_ARCHIVE, "等以后");
+  const characterFolder = childNamed(UNTIL_LATER_ARCHIVE, "Character stills");
+  const keyFramesFolder = childNamed(UNTIL_LATER_ARCHIVE, "Key frames");
+  const clipsFolder = childNamed(UNTIL_LATER_ARCHIVE, "Clips");
+  const finalFolder = childNamed(UNTIL_LATER_ARCHIVE, "Final cut");
+  const shotFolders = SHOT_FOLDER_NAMES.map((name) => childNamed(keyFramesFolder, name)).filter(Boolean);
 
   const steps = [
     {
@@ -211,21 +205,21 @@ export function UntilLaterFolderBrowser() {
       id: "characters",
       title: "Character stills",
       body: "I locked look-dev stills for myself and the cat from real photos. Text-to-image and image-to-image used GPT-Image-2.5-Sunburst.",
-      items: characterItems,
+      items: characterFolder?.children ?? [],
     },
     {
       id: "frames",
       title: "Key frames",
       body: "Each shot started as a still. GPT-Image-2.5-Sunburst generated the key frames, kept in folders A through H.",
       items: shotFolders,
-      openPathFor: (item) => ["人物定妆", item.name],
+      openPathFor: (item) => ["Key frames", item.name],
     },
     {
       id: "clips",
       title: "Image-to-video clips",
       body: "I turned those stills into short clips with Seedance 2.5.",
       items: clipsFolder ? [clipsFolder] : [],
-      openPathFor: () => ["人物定妆", "视频"],
+      openPathFor: () => ["Clips"],
     },
     {
       id: "cut",
@@ -312,7 +306,11 @@ export function UntilLaterFolderBrowser() {
           <p className="until-folder-lead">
             Open a folder to see the files for this step. Back returns to the process.
           </p>
-          <FolderGrid items={browseItems} onOpen={(item) => openItem(item)} />
+          <FolderGrid
+            items={browseItems}
+            columns={browse.path.length === 1 && browse.path[0] === "Key frames" ? 4 : undefined}
+            onOpen={(item) => openItem(item)}
+          />
         </>
       ) : (
         <div className="until-process">
