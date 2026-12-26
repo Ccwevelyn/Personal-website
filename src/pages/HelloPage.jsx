@@ -625,27 +625,24 @@ export function HelloPage() {
         </section>
       ) : null}
 
-      <section className={`hello-about-block hello-about-${lang}`} id="hello-about" aria-labelledby="hello-about-title">
-        <div className="hello-about">
-          <p className="hello-kicker" id="hello-about-title">
-            {copy.about}
-          </p>
-          <p><AboutText text={helloText(HELLO_ABOUT.body, lang)} /></p>
-          {lang === "zh" ? <p><AboutText text={helloText(HELLO_ABOUT.lookingFor, lang)} /></p> : null}
-        </div>
+      <section className="hello-about-block" id="hello-about" aria-labelledby="hello-about-title">
+        <h2 className="hello-about-heading" id="hello-about-title">{copy.about}</h2>
         <div className="hello-about-photo-frame">
-        <img
-          className="hello-about-photo"
-          src={HELLO_ABOUT.photo}
-          alt={helloText(HELLO_ABOUT.photoAlt, lang)}
-          width={720}
-          height={900}
-          loading="lazy"
-        />
+          <img
+            className="hello-about-photo"
+            src={HELLO_ABOUT.photo}
+            alt={helloText(HELLO_ABOUT.photoAlt, lang)}
+            width={1280}
+            height={1452}
+            loading="lazy"
+          />
         </div>
-        {lang === "en" ? <div className="hello-about hello-about-continuation">
+        <div className="hello-about hello-about-introduction">
+          <p><AboutText text={helloText(HELLO_ABOUT.body, lang)} /></p>
+        </div>
+        <div className="hello-about hello-about-continuation">
           <p><AboutText text={helloText(HELLO_ABOUT.lookingFor, lang)} /></p>
-        </div> : null}
+        </div>
       </section>
 
       <footer className="hello-foot">

@@ -706,28 +706,36 @@ button.hello-project-hit {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(7.2rem, 0.85fr);
   gap: 0.7rem;
-  align-items: stretch;
+  grid-template-areas: "heading heading" "introduction photo" "continuation photo";
+  align-items: start;
+  grid-template-rows: auto auto 1fr;
+}
+
+.hello-about-introduction {
+  grid-area: introduction;
+}
+
+.hello-about-continuation {
+  grid-area: continuation;
 }
 
 .hello-about-photo-frame {
+  grid-area: photo;
   position: relative;
+  align-self: start;
   min-width: 0;
-  min-height: 280px;
   overflow: hidden;
   border-radius: 1rem;
   background: #eee;
 }
 
 .hello-about-photo {
-  position: absolute;
-  inset: 0;
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   aspect-ratio: auto;
   min-height: 0;
-  object-fit: cover;
-  object-position: right bottom;
+  object-fit: contain;
   border-radius: 1rem;
   background: #eee;
 }
@@ -752,32 +760,23 @@ button.hello-project-hit {
   font-weight: 600;
 }
 
-.hello-about-continuation {
-  grid-column: 1 / -1;
-}
-
-.hello-about-en > .hello-about:not(.hello-about-continuation) {
-  align-self: end;
-  text-align: right;
-}
-
-.hello-about-continuation p {
+.hello-about-heading {
+  grid-area: heading;
   margin: 0;
-}
-
-.hello-about p.hello-kicker,
-.hello-foot .hello-kicker {
-  margin: 0 0 0.45rem;
-}
-
-.hello-about p.hello-kicker {
   font-family: var(--hello-serif);
   font-size: 1.15rem;
   font-weight: 500;
   line-height: 1.4;
   color: var(--hello-ink);
   letter-spacing: -0.02em;
-  text-transform: none;
+}
+
+.hello-about > p:first-child {
+  margin-top: 0;
+}
+
+.hello-foot .hello-kicker {
+  margin: 0 0 0.45rem;
 }
 
 .hello-foot {
@@ -1212,6 +1211,25 @@ html.hello-locked body {
 }
 
 @media (max-width: 640px) {
+  .hello-about-block {
+    display: flow-root;
+  }
+
+  .hello-about-heading {
+    margin-bottom: 14px;
+  }
+
+  .hello-about-photo-frame {
+    float: right;
+    width: 42%;
+    margin: 0 0 12px 16px;
+  }
+
+  .hello-about-continuation {
+    clear: both;
+    padding-top: 12px;
+  }
+
   .hello-chips li {
     font-size: 0.62rem;
   }

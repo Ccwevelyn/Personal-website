@@ -137,6 +137,34 @@ html.has-site-cursor .writing-sample-backdrop * {
   overflow: visible;
 }
 
+.home-profile-nav {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.home-profile-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--pink);
+  border-radius: 999px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.home-profile-nav a:hover,
+.home-profile-nav a:focus-visible {
+  border-color: var(--pink);
+  background: var(--pink);
+  color: var(--bg-0);
+}
+
 
 .hero-grid {
   display: grid;

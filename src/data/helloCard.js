@@ -352,7 +352,7 @@ export const HELLO_PROJECTS = {
   },
   "isp-online-shopping": {
     id: "isp-online-shopping",
-    cover: "/portfolio/isp/cover.png?v=3",
+    cover: "/hello/isp-cover-light.webp",
     coverAlt: {
       zh: "线上购物系统架构图与实体关系图",
       en: "Online shopping system architecture beside the entity-relationship diagram",
@@ -411,7 +411,7 @@ export const HELLO_PROJECTS = {
 };
 
 export const HELLO_ABOUT = {
-  photo: "/hello/about.jpg",
+  photo: "/hello/about-cropped.webp?v=4",
   photoAlt: {
     zh: "崔藂文站在窗边，窗外是湖和山",
     en: "CUI Congwen standing by a window looking out to a lake and mountains",

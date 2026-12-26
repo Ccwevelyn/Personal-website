@@ -125,6 +125,9 @@ export function HomePage() {
   return (
     <main className="home-page">
       <section className="hero-section panel">
+        <nav className="home-profile-nav" aria-label="Quick profile">
+          <Link to="/hello?lang=en">Profile card <span aria-hidden="true">↗</span></Link>
+        </nav>
         <div className="hero-grid">
           <div className="hero-intro">
             <p className="hero-kicker">Growth · Wide imagination · Compassion</p>
