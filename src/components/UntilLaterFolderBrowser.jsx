@@ -92,7 +92,8 @@ function FileGlyph({ type }) {
 }
 
 function evenGridColumns(count, maxCols = 4) {
-  if (count <= 1) return 1;
+  // Keep a single (or empty) tile at the same 4-col size as sibling folders.
+  if (count <= 1) return maxCols;
   if (count <= maxCols) return count;
   let bestC = maxCols;
   let bestImbalance = Infinity;
@@ -110,13 +111,52 @@ function evenGridColumns(count, maxCols = 4) {
   return bestC;
 }
 
-function FolderGrid({ items, onOpen, columns }) {
+function FolderGrid({ items, onOpen, columns, emptyName }) {
   const shown = visibleItems(items);
   const cols = columns ?? evenGridColumns(shown.length);
+  const tiles =
+    shown.length > 0
+      ? shown
+      : [{ type: "folder", name: emptyName || "Empty", empty: true }];
   return (
     <div className="until-folder-grid" style={{ "--until-cols": cols }} role="list">
-      {shown.map((item) => {
+      {tiles.map((item) => {
         const label = englishLabel(item.name);
+        const thumb = (
+          <span className="until-folder-thumb">
+            {item.type === "folder" ? (
+              <FolderGlyph />
+            ) : item.type === "image" ? (
+              <img src={item.src} alt="" loading="lazy" />
+            ) : item.type === "video" ? (
+              <video src={item.src} muted preload="metadata" />
+            ) : (
+              <FileGlyph type={item.type} />
+            )}
+          </span>
+        );
+        const meta = (
+          <span className="until-folder-meta">
+            <span className="until-folder-name">{item.name}</span>
+            {label ? <span className="until-folder-en">{label}</span> : null}
+            <span className="until-folder-kind">
+              {fileKindLabel(item)}
+              {item.note ? ` · ${item.note}` : ""}
+            </span>
+          </span>
+        );
+        if (item.empty) {
+          return (
+            <div
+              key="empty-folder"
+              className="until-folder-item until-folder-item-folder"
+              role="listitem"
+            >
+              {thumb}
+              {meta}
+            </div>
+          );
+        }
         return (
           <button
             key={`${item.type}-${item.name}`}
@@ -125,25 +165,8 @@ function FolderGrid({ items, onOpen, columns }) {
             onClick={() => onOpen(item)}
             role="listitem"
           >
-            <span className="until-folder-thumb">
-              {item.type === "folder" ? (
-                <FolderGlyph />
-              ) : item.type === "image" ? (
-                <img src={item.src} alt="" loading="lazy" />
-              ) : item.type === "video" ? (
-                <video src={item.src} muted preload="metadata" />
-              ) : (
-                <FileGlyph type={item.type} />
-              )}
-            </span>
-            <span className="until-folder-meta">
-              <span className="until-folder-name">{item.name}</span>
-              {label ? <span className="until-folder-en">{label}</span> : null}
-              <span className="until-folder-kind">
-                {fileKindLabel(item)}
-                {item.note ? ` · ${item.note}` : ""}
-              </span>
-            </span>
+            {thumb}
+            {meta}
           </button>
         );
       })}
@@ -328,6 +351,7 @@ export function UntilLaterFolderBrowser() {
           </p>
           <FolderGrid
             items={browseItems}
+            emptyName={current?.name}
             columns={browse.path.length === 1 && browse.path[0] === "Key frames" ? 4 : undefined}
             onOpen={(item) => openItem(item)}
           />

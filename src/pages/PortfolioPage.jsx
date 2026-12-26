@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ReadmePreviewModal } from "../components/ReadmePreviewModal";
 import { IspModelingPanel } from "../components/IspModelingPanel";
@@ -67,13 +67,13 @@ function ProjectCover({ project, onOpen }) {
   );
 }
 
-function ProjectGrid({ projects, onOpenProject, showIndex = true }) {
+function ProjectGrid({ projects, onOpenProject, showIndex = true, firstCardSpan = false }) {
   return (
-    <div className="portfolio-grid">
+    <div className={`portfolio-grid${firstCardSpan ? " portfolio-grid-lead-span" : ""}`}>
       {projects.map((project, index) => (
         <article
           key={project.id}
-          className={`portfolio-card${project.pending ? " portfolio-card-pending" : ""}${project.isNew ? " portfolio-card-new" : ""}`}
+          className={`portfolio-card${project.pending ? " portfolio-card-pending" : ""}${project.isNew ? " portfolio-card-new" : ""}${firstCardSpan && index === 0 ? " portfolio-card-span" : ""}`}
         >
           {project.isNew ? <span className="portfolio-new-ribbon">New</span> : null}
           <ProjectCover project={project} onOpen={onOpenProject} />
@@ -85,11 +85,20 @@ function ProjectGrid({ projects, onOpenProject, showIndex = true }) {
               <p className="portfolio-pending-badge">idea-in-progress</p>
             ) : null}
             <h3>{project.title}</h3>
-            {project.titleEn ? <p className="portfolio-title-en">{project.titleEn}</p> : null}
-            <div className="portfolio-meta">
-              <span>{project.format}</span>
-              {project.role ? <span>{project.role}</span> : null}
-            </div>
+            {project.titleEn ? (
+              <p className="portfolio-title-en">
+                <span className="portfolio-title-en-text">{project.titleEn}</span>
+                {project.format ? (
+                  <span className="portfolio-title-en-format">{project.format}</span>
+                ) : null}
+              </p>
+            ) : null}
+            {!project.titleEn || project.role ? (
+              <div className="portfolio-meta">
+                {!project.titleEn && project.format ? <span>{project.format}</span> : null}
+                {project.role ? <span>{project.role}</span> : null}
+              </div>
+            ) : null}
             <p>{project.summary}</p>
             <ProjectLinks project={project} className="portfolio-card-site" />
             <button
@@ -113,7 +122,12 @@ function ProjectSection({ title, intro, projects, groups, accentClass, collapsib
       {groups.map((group) => (
         <div key={group.title} className={`portfolio-group ${group.accentClass ?? ""}`}>
           <h3 className="portfolio-group-title">{group.title}</h3>
-          <ProjectGrid projects={group.projects} onOpenProject={onOpenProject} showIndex={false} />
+          <ProjectGrid
+            projects={group.projects}
+            onOpenProject={onOpenProject}
+            showIndex={false}
+            firstCardSpan={Boolean(group.firstCardSpan)}
+          />
         </div>
       ))}
     </div>
@@ -225,6 +239,7 @@ function ProjectModal({ project, onClose }) {
   const shotGridLayout = project.screenshotLayout === "grid-2x2";
   const shotStackLayout = project.screenshotLayout === "stack-vertical";
   const shotScrollLayout = project.screenshotLayout === "scroll-horizontal";
+  const shotSideBySideLayout = project.screenshotLayout === "side-by-side";
   const videoShotsSplit =
     project.mediaLayout === "video-screenshots-split" && hasVideo && hasScreenshots;
   const hasCarouselShots =
@@ -232,6 +247,7 @@ function ProjectModal({ project, onClose }) {
     !shotGridLayout &&
     !shotStackLayout &&
     !shotScrollLayout &&
+    !shotSideBySideLayout &&
     !videoShotsSplit &&
     !hasStoryScroll;
   const shot = hasCarouselShots ? project.screenshots[shotIndex] : null;
@@ -577,7 +593,22 @@ function ProjectModal({ project, onClose }) {
                 </section>
               ) : null}
 
-              {hasScreenshots && shotScrollLayout && !videoShotsSplit && !hasStoryScroll ? (
+              {hasScreenshots && shotSideBySideLayout && !videoShotsSplit && !hasStoryScroll ? (
+                <section className="portfolio-modal-section portfolio-modal-screenshots-side">
+                  <h3 className="portfolio-modal-section-title">Screenshots</h3>
+                  <div className="portfolio-modal-shots-side" role="list">
+                    {project.screenshots.map((src, index) => (
+                      <figure key={src} className="portfolio-modal-shots-side-cell" role="listitem">
+                        <img
+                          src={src}
+                          alt={`${project.title} screenshot ${index + 1}`}
+                          loading="lazy"
+                        />
+                      </figure>
+                    ))}
+                  </div>
+                </section>
+              ) : hasScreenshots && shotScrollLayout && !videoShotsSplit && !hasStoryScroll ? (
                 <ScreenshotScroller
                   key={project.id}
                   title={project.title}
@@ -649,10 +680,19 @@ function ProjectModal({ project, onClose }) {
   );
 }
 
+function restoreWindowScroll(y) {
+  window.scrollTo(0, y);
+  requestAnimationFrame(() => {
+    window.scrollTo(0, y);
+  });
+}
+
 export function PortfolioPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const [activeProjectId, setActiveProjectId] = useState(null);
+  const scrollYRef = useRef(0);
+  const restoreScrollRef = useRef(false);
 
   const allProjects = useMemo(
     () =>
@@ -680,17 +720,46 @@ export function PortfolioPage() {
     }
   }, [allProjects, location.hash]);
 
+  useEffect(() => {
+    if (!activeProject) return undefined;
+    const y = window.scrollY;
+    if (y > 0) scrollYRef.current = y;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      restoreWindowScroll(scrollYRef.current);
+    };
+  }, [activeProject]);
+
+  useLayoutEffect(() => {
+    if (!restoreScrollRef.current || location.hash) return;
+    restoreWindowScroll(scrollYRef.current);
+    requestAnimationFrame(() => {
+      restoreScrollRef.current = false;
+    });
+  }, [location.hash]);
+
   function openProject(project) {
+    scrollYRef.current = window.scrollY;
+    restoreScrollRef.current = false;
     setActiveProjectId(project.id);
     if (location.hash !== `#${project.id}`) {
-      navigate(`#${project.id}`, { replace: true });
+      navigate(`#${project.id}`, { replace: true, preventScrollReset: true });
     }
   }
 
   function closeProject() {
+    restoreScrollRef.current = true;
     setActiveProjectId(null);
     if (location.hash) {
-      navigate({ pathname: location.pathname, search: location.search }, { replace: true });
+      navigate(
+        { pathname: location.pathname, search: location.search, hash: "" },
+        { replace: true, preventScrollReset: true },
+      );
+    } else {
+      restoreScrollRef.current = false;
+      restoreWindowScroll(scrollYRef.current);
     }
   }
 

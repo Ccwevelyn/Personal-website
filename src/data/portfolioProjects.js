@@ -21,9 +21,10 @@ const SOFTWARE_APP_GROUP = {
         format: "Agent Skill",
         focus: "A lived process turned into steps I can run again",
         cover: "/portfolio/ai-driven-master-application/cover.jpg",
+        coverFit: "contain",
         coverAlt: "Application folder with Application files, Essays, and three workbooks in Management",
         summary:
-          "While applying to several master's programmes, I turned how I kept track into a process I can run again. The work is the tradeoff: what to take from the official page, what to leave out, and how to keep programmes comparable. The skill is only the form: one folder, three blank workbooks, and those rules.",
+          "While applying to several master's programmes, I turned how I kept track into a process I can run again. The work is the tradeoff: what to take from the official page, what to leave out, and how to keep programmes comparable. The skill is the form: one folder, three blank workbooks, and those rules.",
         links: [
           {
             href: "https://beenthere-note.netlify.app/en/posts/2026-12-15-application-progress/",
@@ -39,7 +40,7 @@ const SOFTWARE_APP_GROUP = {
           },
         ],
         video: "/portfolio/videos/application-progress-skill.mp4?v=xlsx",
-        screenshotLayout: "scroll-horizontal",
+        screenshotLayout: "side-by-side",
         screenshots: [
           "/portfolio/ai-driven-master-application/repo.png",
           "/portfolio/ai-driven-master-application/readme.png",
@@ -419,6 +420,7 @@ export const PROJECT_SECTIONS = [
     groups: [
       {
         title: "Working with AI",
+        firstCardSpan: true,
         projects: [
           projectById("ai-driven-master-application"),
           projectById("my-plan"),
