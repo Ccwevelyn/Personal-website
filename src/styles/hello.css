@@ -756,6 +756,11 @@ button.hello-project-hit {
   grid-column: 1 / -1;
 }
 
+.hello-about-en > .hello-about:not(.hello-about-continuation) {
+  align-self: end;
+  text-align: right;
+}
+
 .hello-about-continuation p {
   margin: 0;
 }
