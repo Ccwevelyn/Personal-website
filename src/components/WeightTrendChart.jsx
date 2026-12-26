@@ -3,8 +3,8 @@ import { weightRows } from "../data/weightData";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-function formatKg(value) {
-  return `${value > 0 ? "+" : ""}${value.toFixed(1)} kg`;
+function formatLb(value) {
+  return `${value > 0 ? "+" : ""}${value.toFixed(1)} lb`;
 }
 
 function labelDate(item) {
@@ -81,7 +81,7 @@ export function WeightTrendChart({ embedded = false }) {
       <div className="growth-metrics growth-metrics-single">
         <article>
           <p>Total Reduction</p>
-          <strong>{formatKg(totalLoss)}</strong>
+          <strong>{formatLb(totalLoss)}</strong>
         </article>
       </div>
 
@@ -155,7 +155,7 @@ export function WeightTrendChart({ embedded = false }) {
             }}
           >
             <strong>{labelDate(hoveredPoint)}</strong>
-            <span>{formatKg(hoveredPoint.changeKg)}</span>
+            <span>{formatLb(hoveredPoint.changeKg)}</span>
           </div>
         ) : null}
       </div>

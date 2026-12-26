@@ -84,6 +84,24 @@ body::after {
   z-index: 1;
 }
 
+html.hello-mode {
+  color-scheme: light;
+  background: #f3eee5;
+}
+
+html.hello-mode body {
+  color: #2a2724;
+  background: #f3eee5;
+}
+
+html.hello-mode body::after {
+  display: none;
+}
+
+.route-fallback {
+  min-height: 100dvh;
+}
+
 ::selection {
   background: rgba(254, 131, 198, 0.35);
   color: #fff;

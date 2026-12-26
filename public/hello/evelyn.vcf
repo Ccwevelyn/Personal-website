@@ -1,0 +1,16 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//ccwevelyn.xyz//hello//EN
+N:Cui;Congwen;;Evelyn;
+FN;CHARSET=UTF-8:CUI Congwen · Evelyn
+NICKNAME:Evelyn
+ORG;CHARSET=UTF-8:Macao Polytechnic University
+TITLE;CHARSET=UTF-8:Computing student · I care how people and systems decide
+EMAIL;TYPE=INTERNET;TYPE=PREF:ccwevelyn@gmail.com
+EMAIL;TYPE=INTERNET;TYPE=WORK:P2321167@mpu.edu.mo
+TEL;TYPE=CELL:+8618518138586
+URL:https://ccwevelyn.xyz
+URL:https://www.linkedin.com/in/congwen-cui
+URL:https://github.com/Ccwevelyn
+NOTE;CHARSET=UTF-8:There you are. https://ccwevelyn.xyz/hello
+END:VCARD

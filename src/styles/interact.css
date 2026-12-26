@@ -362,12 +362,58 @@
 }
 
 .visual-portfolio-page {
-  --ix-soft: #d7e2ea;
-  --ix-cyan: #4de8ff;
+  --ix-soft: #4f4a45;
+  --ix-cyan: #2a2724;
   min-height: 100dvh;
   display: flex;
-  justify-content: center;
-  padding: 1.25rem 0 2.5rem;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 2.5rem;
+  background: #f3eee5;
+  color: #2a2724;
+}
+
+.visual-portfolio-bar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: calc(0.45rem + env(safe-area-inset-top)) 0.9rem 0.55rem;
+  background: #fbf8f2;
+  border-bottom: 1px solid rgba(42, 39, 36, 0.14);
+}
+
+.visual-portfolio-bar button,
+.visual-portfolio-bar a {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: #2a2724;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 2.4rem;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.visual-portfolio-bar a {
+  font-weight: 500;
+  color: #4f4a45;
+}
+
+.visual-portfolio-bar p {
+  margin: 0;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4f4a45;
 }
 
 .visual-portfolio-page .story-panels-viewer {

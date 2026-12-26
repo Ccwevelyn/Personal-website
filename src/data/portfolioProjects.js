@@ -321,6 +321,27 @@ Restaurant names and addresses come from the Gaode Maps (高德) nearby-search A
   ],
 };
 
+const FILM_AIGC_GROUP = {
+  title: "Film / AIGC",
+  accentClass: "portfolio-block-pink",
+  projects: [
+    {
+      id: "until-later",
+      isNew: true,
+      title: "Until Later",
+      format: "AIGC short film / CapCut",
+      focus: "Script, character stills, image-to-video, then the cut",
+      summary:
+        "A short film I made about a cat I promised to take around the world. I wrote the script first, locked the character stills, generated each shot, turned those stills into video, and cut the film in CapCut.",
+      video: "/portfolio/videos/until-later.mp4",
+      modalType: "until-later",
+      details: `Until Later is a first-person film. I speak to the cat from the day the cat came home, through the years I was away at university, to the winter the cat died. The promises stay unfinished: travel, a room near school, the next time I come home.
+
+Pipeline: script → character stills and key frames with GPT-Image-2.5-Sunburst → image-to-video clips with Seedance 2.5 → CapCut edit (order, titles, color, voice, music).`,
+    },
+  ],
+};
+
 const HCI_TOUCHDESIGNER_GROUP = {
   title: "HCI & TouchDesigner",
   accentClass: "portfolio-block-pink",
@@ -362,6 +383,6 @@ export const PROJECT_SECTIONS = [
     title: "Shipped",
     subtitle: "",
     accentClass: "portfolio-block-shipped",
-    groups: [SOFTWARE_APP_GROUP, WECHAT_APP_GROUP, HCI_TOUCHDESIGNER_GROUP],
+    groups: [SOFTWARE_APP_GROUP, FILM_AIGC_GROUP, WECHAT_APP_GROUP, HCI_TOUCHDESIGNER_GROUP],
   },
 ];

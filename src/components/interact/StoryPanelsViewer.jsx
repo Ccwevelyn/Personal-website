@@ -90,7 +90,7 @@ function PdfScrollPage({ pdf, pageNumber, maxDisplayWidth }) {
   );
 }
 
-export function StoryPanelsViewer() {
+export function StoryPanelsViewer({ className }) {
   const scrollRef = useRef(null);
   const pdfRef = useRef(null);
   const [pdfDoc, setPdfDoc] = useState(null);
@@ -164,7 +164,7 @@ export function StoryPanelsViewer() {
   }, [loading, totalPages, pdfDoc]);
 
   return (
-    <div className="story-panels-viewer">
+    <div className={["story-panels-viewer", className].filter(Boolean).join(" ")}>
       {loading ? (
         <p className="story-panels-status">Loading panels…</p>
       ) : error ? (

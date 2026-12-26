@@ -7,5 +7,9 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
     }
   ],
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/hello", "destination": "/hello.html" },
+    { "source": "/hello/", "destination": "/hello.html" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }

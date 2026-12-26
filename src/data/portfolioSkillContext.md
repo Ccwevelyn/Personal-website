@@ -400,6 +400,26 @@ ID: naive-application
 
 ---
 
+## Film / AIGC
+
+## Until Later
+Section: Film / AIGC
+ID: until-later
+
+**Format:** AIGC short film / CapCut
+
+**Focus:** Script, character stills, image-to-video, then the cut
+
+**Summary:** A short film I made about a cat I promised to take around the world. I wrote the script first, locked the character stills, generated each shot, turned those stills into video, and cut the film in CapCut.
+
+**Details:**
+Until Later is a first-person film. I speak to the cat from the day the cat came home, through the years I was away at university, to the winter the cat died. The promises stay unfinished: travel, a room near school, the next time I come home.
+
+Pipeline: script → character stills and key frames with GPT-Image-2.5-Sunburst → image-to-video clips with Seedance 2.5 → CapCut edit (order, titles, color, voice, music).
+
+
+---
+
 ## WeChat / App
 
 ## Image-Based English Vocabulary Learning App

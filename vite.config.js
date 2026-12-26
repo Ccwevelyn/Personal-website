@@ -71,6 +71,14 @@ function createChatPlugin(root) {
 
 export default defineConfig(({ command }) => ({
   base: process.env.VITE_BASE || "/",
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.join(projectRoot, "index.html"),
+        hello: path.join(projectRoot, "hello.html"),
+      },
+    },
+  },
   plugins: [
     createChatPlugin(projectRoot),
     pdfjsWasmPlugin(projectRoot),

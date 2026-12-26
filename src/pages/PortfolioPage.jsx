@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ReadmePreviewModal } from "../components/ReadmePreviewModal";
 import { IspModelingPanel } from "../components/IspModelingPanel";
 import { IspZoomableImage } from "../components/IspZoomableImage";
@@ -9,6 +9,7 @@ import { ISP_MEETING_TODO_JAN13 } from "../data/ispMeetingTodoJan13";
 import { ISP_TEAM_QUESTIONS } from "../data/ispTeamQuestions";
 import { ISP_WORKBOOK_JAN17 } from "../data/ispWorkbookJan17";
 import { NaiveApplicationExplain } from "../components/NaiveApplicationExplain";
+import { UntilLaterFolderBrowser } from "../components/UntilLaterFolderBrowser";
 import { PROJECT_SECTIONS } from "../data/portfolioProjects";
 
 const ISP_WORKBOOKS = {
@@ -174,6 +175,7 @@ function ProjectModal({ project, onClose }) {
   const isEnglishVocab = project.modalType === "english-vocab";
   const isCurrency = project.modalType === "currency";
   const isIspShopping = project.modalType === "isp-shopping";
+  const isUntilLater = project.modalType === "until-later";
   const hasStoryScroll =
     project.mediaLayout === "story-scroll" &&
     Array.isArray(project.storyBlocks) &&
@@ -209,7 +211,12 @@ function ProjectModal({ project, onClose }) {
             { id: "leadership", label: "Leadership" },
             { id: "modeling", label: "Modeling Capability" },
           ]
-        : [];
+        : isUntilLater
+          ? [
+              { id: "film", label: "Film" },
+              { id: "process", label: "Process" },
+            ]
+          : [];
 
   const activeTab = tabs.some((item) => item.id === tab) ? tab : tabs[0]?.id ?? "intro";
 
@@ -418,6 +425,18 @@ function ProjectModal({ project, onClose }) {
                 />
               </div>
             </section>
+          ) : isUntilLater && activeTab === "film" ? (
+            <section className="portfolio-modal-section">
+              <h3 className="portfolio-modal-section-title">Film</h3>
+              <div className="portfolio-modal-video">
+                <video src={project.video} controls preload="metadata" />
+              </div>
+              <p className="until-later-film-note">
+                {project.details.split(/\n\s*\n/)[0].trim()}
+              </p>
+            </section>
+          ) : isUntilLater && activeTab === "process" ? (
+            <UntilLaterFolderBrowser />
           ) : (
             <>
               {isCurrency || project.readmeMarkdown ? (
@@ -591,6 +610,8 @@ function ProjectModal({ project, onClose }) {
 }
 
 export function PortfolioPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [activeProjectId, setActiveProjectId] = useState(null);
 
   const allProjects = useMemo(
@@ -607,6 +628,31 @@ export function PortfolioPage() {
     activeProjectId == null
       ? null
       : allProjects.find((project) => project.id === activeProjectId) ?? null;
+
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (!id) {
+      setActiveProjectId(null);
+      return;
+    }
+    if (allProjects.some((project) => project.id === id)) {
+      setActiveProjectId(id);
+    }
+  }, [allProjects, location.hash]);
+
+  function openProject(project) {
+    setActiveProjectId(project.id);
+    if (location.hash !== `#${project.id}`) {
+      navigate(`#${project.id}`, { replace: true });
+    }
+  }
+
+  function closeProject() {
+    setActiveProjectId(null);
+    if (location.hash) {
+      navigate({ pathname: location.pathname, search: location.search }, { replace: true });
+    }
+  }
 
   return (
     <main className="portfolio-page">
@@ -629,14 +675,12 @@ export function PortfolioPage() {
           projects={section.projects}
           groups={section.groups}
           accentClass={section.accentClass}
-          onOpenProject={(project) => {
-            setActiveProjectId(project.id);
-          }}
+          onOpenProject={openProject}
         />
       ))}
 
       {activeProject ? (
-        <ProjectModal project={activeProject} onClose={() => setActiveProjectId(null)} />
+        <ProjectModal project={activeProject} onClose={closeProject} />
       ) : null}
     </main>
   );

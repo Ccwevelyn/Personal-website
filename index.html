@@ -4,9 +4,26 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/site-logo.png" />
     <link rel="apple-touch-icon" href="/site-logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#07070d" />
     <title>Evelyn | Personal Website</title>
+    <meta name="description" content="CUI Congwen · Evelyn. Computing student. I care how people and systems decide." />
+    <meta property="og:title" content="CUI Congwen · Evelyn" />
+    <meta property="og:description" content="Computing student · I care how people and systems decide." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ccwevelyn.xyz/" />
+    <meta property="og:image" content="https://ccwevelyn.xyz/hello/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <style>
+      html.hello-mode, html.hello-mode body { background: #f3eee5; color: #2a2724; }
+    </style>
+    <script>
+      if (/^\/hello\/?$/.test(location.pathname)) {
+        document.documentElement.classList.add("hello-mode");
+        document.documentElement.lang = "zh-Hans";
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>
