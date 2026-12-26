@@ -63,7 +63,7 @@ Open work: better stop calibration; clearer split between human decisions and AI
 Section: Software / App
 ID: ai-driven-master-application
 
-**Format:** Cursor Skill / workflow kit
+**Format:** Agent Skill
 
 **Focus:** A lived process turned into steps I can run again
 

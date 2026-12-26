@@ -18,10 +18,12 @@ const SOFTWARE_APP_GROUP = {
         isNew: true,
         title: "AI-driven Master Application",
         titleEn: "Reflection into a workflow",
-        format: "Cursor Skill / workflow kit",
+        format: "Agent Skill",
         focus: "A lived process turned into steps I can run again",
+        cover: "/portfolio/ai-driven-master-application/cover.jpg",
+        coverAlt: "Application folder with Application files, Essays, and three workbooks in Management",
         summary:
-          "While applying to several master's programmes, I looked back at how I was actually keeping track and turned that into a procedure I can run again. The skill is only the form: one folder, three blank workbooks, and rules for what comes from the official page.",
+          "While applying to several master's programmes, I turned how I kept track into a process I can run again. The work is the tradeoff: what to take from the official page, what to leave out, and how to keep programmes comparable. The skill is only the form: one folder, three blank workbooks, and those rules.",
         links: [
           {
             href: "https://beenthere-note.netlify.app/en/posts/2026-12-15-application-progress/",
@@ -36,7 +38,7 @@ const SOFTWARE_APP_GROUP = {
             note: "The skill and the blank templates are in this repo.",
           },
         ],
-        video: "/portfolio/videos/application-progress-skill.mp4",
+        video: "/portfolio/videos/application-progress-skill.mp4?v=xlsx",
         screenshotLayout: "scroll-horizontal",
         screenshots: [
           "/portfolio/ai-driven-master-application/repo.png",
@@ -49,6 +51,8 @@ const SOFTWARE_APP_GROUP = {
         title: "My Plan",
         format: "Web App / DeepSeek API · Local-First",
         focus: "AI planning closed loop with calendar execution",
+        cover: "/portfolio/my-plan/ai-planning-checklist.png",
+        coverAlt: "AI Planning checklist with daily, weekly, and once tasks beside the chat",
         summary:
           "Local-first planner: AI asks one gap at a time, builds daily/weekly/once checklists, and writes them to the calendar so vague goals become day-by-day tasks.",
         video: "/portfolio/videos/my_plan.mp4",
@@ -72,6 +76,8 @@ Flows work in 中文 and English, with timeouts and JSON fallbacks, and routes f
           "Operating System Simulation: Interactive Command-Line Interface Implemented with Batch Files",
         format: "Operating Systems Coursework",
         focus: "CLI simulation and command orchestration",
+        cover: "/portfolio/os/cover.png?v=3",
+        coverAlt: "Batch-file CLI with a command list and input prompt",
         summary:
           "Operating Systems coursework: common commands packed into a batch-file setup for an interactive CLI.",
         video: "/portfolio/videos/OS.mp4",
@@ -84,6 +90,8 @@ Flows work in 中文 and English, with timeouts and JSON fallbacks, and routes f
         title: "Exchange Rate Website",
         format: "Frontend Fundamentals · 100% Hand-Coded",
         focus: "Strong baseline before AI-first workflows",
+        cover: "/portfolio/currency/cover.png?v=3",
+        coverAlt: "Currency converter with a live USD to NPR chart",
         summary:
           "Early coursework site I built by hand in HTML, CSS, and JavaScript, before I leaned on heavier tooling.",
         video: "/portfolio/videos/Currency_exchange.mp4",
@@ -101,6 +109,8 @@ Flows work in 中文 and English, with timeouts and JSON fallbacks, and routes f
         title: "Information System Project: Online Shopping System",
         format: "Group Coursework / Information Systems",
         focus: "Project Manager · Team Leader",
+        cover: "/portfolio/isp/cover.png?v=3",
+        coverAlt: "Online shopping system architecture beside the entity-relationship diagram",
         summary:
           "Led planning, task allocation, and mentor coordination, and wrote ISP docs from requirements and architecture through ER modeling and testing.",
         modalType: "isp-shopping",
@@ -256,6 +266,8 @@ I prepared from that document, wrote down answers, and sent conclusions back to 
         title: "Naive Application",
         format: "Web App / Multiple Criteria Analysis",
         focus: "Master's shortlist from my own applications",
+        cover: "/portfolio/naive-application/cover.png?v=3",
+        coverAlt: "Naive Application shortlist with region filters, ranking weights, and school scores",
         siteUrl: "https://naive-application.netlify.app/",
         siteLabel: "naive-application.netlify.app",
         preview: {
@@ -278,6 +290,8 @@ const WECHAT_APP_GROUP = {
         title: "Image-Based English Vocabulary Learning App",
         format: "Expo / Google Vision API",
         focus: "Image learning + translation + TTS",
+        cover: "/portfolio/screenshots/english-vocab-camera.png",
+        coverAlt: "Camera recognition flow: ready, capture, and detected words",
         summary:
           "Expo app for learning English words from photos: Google Vision for recognition, plus translation and text-to-speech.",
         video: "/portfolio/videos/English_learning.mp4",
@@ -305,6 +319,8 @@ const WECHAT_APP_GROUP = {
         title: "Eat-What Mini Program",
         format: "WeChat Mini Program / Gaode Maps (Amap) API",
         focus: "Decision support for daily life",
+        cover: "/portfolio/eat-what/cover.png?v=3",
+        coverAlt: "Eat-What cuisine wheel, restaurant list, and distance picker",
         summary:
           "Built for a daily problem: I often do not know what to eat. Nearby random picks or a cuisine wheel, then restaurants listed by distance.",
         video: "/portfolio/videos/wechatApp.mp4",
@@ -331,6 +347,9 @@ const FILM_AIGC_GROUP = {
       title: "Until Later",
       format: "AIGC short film / CapCut",
       focus: "Script, character stills, image-to-video, then the cut",
+      cover: "/portfolio/until-later/poster.jpg?v=2",
+      coverAlt: "Until Later poster: sitting with the cat on the beach at sunset, title 等以后",
+      coverPlay: true,
       summary:
         "A short film I made about a cat I promised to take around the world. I wrote the script first, locked the character stills, generated each shot, turned those stills into video, and cut the film in CapCut.",
       video: "/portfolio/videos/until-later.mp4",
@@ -351,12 +370,14 @@ const HCI_TOUCHDESIGNER_GROUP = {
         title: "Silence Love",
         format: "TouchDesigner / MediaPipe Gesture Control",
         focus: "Hand-gesture interaction — emotion beyond sound",
+        cover: "/portfolio/silence-love/cover.jpg",
+        coverAlt: "Live word-cloud field with MediaPipe hand tracking in the same frame",
         summary:
           "Multilingual \"I love you\" lines gather into a live sign-language gesture, read in real time with MediaPipe and shown without voice.",
         video: "/portfolio/videos/Video_2.mp4",
         details: `"I love you" shows up in many languages and scripts. In the piece those phrases gather into one shared visual field.
 
-MediaPipe tracks the performer's hands and drives the TouchDesigner visuals. The climax is the sign-language "I love you" gesture, read as input instead of speech.
+You stand in front of the camera and sign. MediaPipe reads the hands in real time and drives the TouchDesigner field. The climax is the sign-language "I love you" gesture: the body is the input, not the voice.
 
 I wanted a version of that sentence you can see without hearing it.`,
       },
@@ -365,6 +386,8 @@ I wanted a version of that sentence you can see without hearing it.`,
         title: "Rainbow Ribbon (Audio Reactive)",
         format: "TouchDesigner / Audio Reactive",
         focus: "Creative coding foundation",
+        cover: "/portfolio/rainbow-ribbon/cover.jpg",
+        coverAlt: "Audio-reactive rainbow ribbon in TouchDesigner",
         summary:
           "My first TouchDesigner piece: a ribbon that moves with the music. I keep it as a starting point, not as a polished demo.",
         video: "/portfolio/videos/rainbow_ribbon.mp4",
@@ -377,12 +400,65 @@ What I care about is simpler: small parts, stacked carefully, can still make som
   ],
 };
 
+function projectById(id) {
+  return (
+    [
+      ...SOFTWARE_APP_GROUP.projects,
+      ...WECHAT_APP_GROUP.projects,
+      ...FILM_AIGC_GROUP.projects,
+      ...HCI_TOUCHDESIGNER_GROUP.projects,
+      ...PENDING_SECTION.projects,
+    ].find((project) => project.id === id) ?? null
+  );
+}
+
 export const PROJECT_SECTIONS = [
-  PENDING_SECTION,
   {
-    title: "Shipped",
-    subtitle: "",
+    title: "Selected",
     accentClass: "portfolio-block-shipped",
-    groups: [SOFTWARE_APP_GROUP, FILM_AIGC_GROUP, WECHAT_APP_GROUP, HCI_TOUCHDESIGNER_GROUP],
+    groups: [
+      {
+        title: "Working with AI",
+        projects: [
+          projectById("ai-driven-master-application"),
+          projectById("my-plan"),
+          projectById("english-vocab"),
+        ].filter(Boolean),
+      },
+      {
+        title: "Film & interaction",
+        projects: [
+          projectById("until-later"),
+          projectById("silence-love"),
+        ].filter(Boolean),
+      },
+      {
+        title: "Decisions & teams",
+        projects: [
+          projectById("isp-online-shopping"),
+          projectById("naive-application"),
+        ].filter(Boolean),
+      },
+    ],
+  },
+  {
+    title: "Other work",
+    intro: "Two ideas still stuck on a real question.",
+    accentClass: "portfolio-block-violet",
+    projects: [
+      projectById("thinking-twice"),
+      projectById("meet-parallel"),
+    ].filter(Boolean),
+  },
+  {
+    title: "Early work",
+    intro: "Coursework and first experiments.",
+    accentClass: "portfolio-block-cyan",
+    projects: [
+      projectById("eat-what"),
+      projectById("exchange-rate"),
+      projectById("os-cli"),
+      projectById("rainbow-ribbon"),
+    ].filter(Boolean),
   },
 ];

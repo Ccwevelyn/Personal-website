@@ -44,7 +44,30 @@ function ProjectLinks({ project, className, placement = "all" }) {
   );
 }
 
-function ProjectGrid({ projects, onOpenProject }) {
+function ProjectCover({ project, onOpen }) {
+  if (!project.cover) return null;
+  const contain = project.coverFit === "contain";
+  const top = project.coverPosition === "top";
+  return (
+    <button
+      type="button"
+      className={`portfolio-card-cover${contain ? " portfolio-card-cover-contain" : ""}${top ? " portfolio-card-cover-top" : ""}`}
+      onClick={() => onOpen(project)}
+      aria-label={`Open ${project.title}`}
+    >
+      <img src={project.cover} alt="" />
+      {project.coverPlay ? (
+        <span className="portfolio-card-play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <path fill="currentColor" d="M8 5.5v13l11-6.5z" />
+          </svg>
+        </span>
+      ) : null}
+    </button>
+  );
+}
+
+function ProjectGrid({ projects, onOpenProject, showIndex = true }) {
   return (
     <div className="portfolio-grid">
       {projects.map((project, index) => (
@@ -53,8 +76,11 @@ function ProjectGrid({ projects, onOpenProject }) {
           className={`portfolio-card${project.pending ? " portfolio-card-pending" : ""}${project.isNew ? " portfolio-card-new" : ""}`}
         >
           {project.isNew ? <span className="portfolio-new-ribbon">New</span> : null}
+          <ProjectCover project={project} onOpen={onOpenProject} />
           <div className="portfolio-card-body">
-            <p className="portfolio-index">{String(index + 1).padStart(2, "0")}</p>
+            {showIndex ? (
+              <p className="portfolio-index">{String(index + 1).padStart(2, "0")}</p>
+            ) : null}
             {project.pending ? (
               <p className="portfolio-pending-badge">idea-in-progress</p>
             ) : null}
@@ -80,28 +106,42 @@ function ProjectGrid({ projects, onOpenProject }) {
   );
 }
 
-function ProjectSection({ title, subtitle, projects, groups, accentClass, onOpenProject }) {
+function ProjectSection({ title, intro, projects, groups, accentClass, collapsible, onOpenProject }) {
   const hasGroups = Array.isArray(groups) && groups.length > 0;
+  const grid = hasGroups ? (
+    <div className="portfolio-groups">
+      {groups.map((group) => (
+        <div key={group.title} className={`portfolio-group ${group.accentClass ?? ""}`}>
+          <h3 className="portfolio-group-title">{group.title}</h3>
+          <ProjectGrid projects={group.projects} onOpenProject={onOpenProject} showIndex={false} />
+        </div>
+      ))}
+    </div>
+  ) : (
+    <ProjectGrid projects={projects ?? []} onOpenProject={onOpenProject} />
+  );
+
+  if (collapsible) {
+    return (
+      <section className={`portfolio-block portfolio-block-early ${accentClass}`} aria-label={title}>
+        <details>
+          <summary>
+            <h2>{title}</h2>
+            {intro ? <p>{intro}</p> : null}
+          </summary>
+          {grid}
+        </details>
+      </section>
+    );
+  }
 
   return (
     <section className={`portfolio-block ${accentClass}`} aria-label={title}>
       <div className="portfolio-block-head">
-        {subtitle ? <p className="tag">{subtitle}</p> : null}
         <h2>{title}</h2>
+        {intro ? <p className="portfolio-block-intro">{intro}</p> : null}
       </div>
-
-      {hasGroups ? (
-        <div className="portfolio-groups">
-          {groups.map((group) => (
-            <div key={group.title} className={`portfolio-group ${group.accentClass ?? ""}`}>
-              <h3 className="portfolio-group-title">{group.title}</h3>
-              <ProjectGrid projects={group.projects} onOpenProject={onOpenProject} />
-            </div>
-          ))}
-        </div>
-      ) : (
-        <ProjectGrid projects={projects ?? []} onOpenProject={onOpenProject} />
-      )}
+      {grid}
     </section>
   );
 }
@@ -658,9 +698,9 @@ export function PortfolioPage() {
     <main className="portfolio-page">
       <header className="portfolio-header">
         <p className="eyebrow">Portfolio</p>
-        <h1>Selected Works</h1>
+        <h1>Work & Experiments</h1>
         <p>
-          Finished work under Shipped. Half-built ideas and stuck points under Pending.
+          Exploring how people make decisions, work with AI, and express emotion through technology.
         </p>
         <Link to="/" className="text-link">
           ← Back to Home
@@ -671,10 +711,11 @@ export function PortfolioPage() {
         <ProjectSection
           key={section.title}
           title={section.title}
-          subtitle={section.subtitle}
+          intro={section.intro}
           projects={section.projects}
           groups={section.groups}
           accentClass={section.accentClass}
+          collapsible={section.collapsible}
           onOpenProject={openProject}
         />
       ))}

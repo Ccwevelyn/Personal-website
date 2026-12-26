@@ -2237,6 +2237,35 @@ html.has-site-cursor .writing-sample-backdrop * {
   letter-spacing: -0.02em;
 }
 
+.portfolio-block-intro,
+.portfolio-block-early summary p {
+  margin: 0.45rem 0 0;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+.portfolio-block-early details {
+  min-width: 0;
+}
+
+.portfolio-block-early summary {
+  cursor: pointer;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.portfolio-block-early summary h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.portfolio-block-early details[open] summary {
+  margin-bottom: 0.9rem;
+}
+
 .portfolio-grid {
   display: grid;
   gap: 0.9rem;
@@ -2244,7 +2273,8 @@ html.has-site-cursor .writing-sample-backdrop * {
 }
 
 .portfolio-card {
-  padding: 1rem 1.1rem 1.05rem;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-md);
   background: transparent;
@@ -2253,6 +2283,58 @@ html.has-site-cursor .writing-sample-backdrop * {
   transition:
     border-color 0.2s ease,
     background 0.2s ease;
+}
+
+.portfolio-card-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: #07070d;
+  cursor: pointer;
+}
+
+.portfolio-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.portfolio-card-cover-contain {
+  background: #07070d;
+}
+
+.portfolio-card-cover-contain img {
+  object-fit: contain;
+}
+
+.portfolio-card-cover-top img {
+  object-position: top center;
+}
+
+.portfolio-card-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.55rem;
+  height: 2.55rem;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+
+.portfolio-card-play svg {
+  margin-left: 0.12rem;
 }
 
 .portfolio-card-new {
@@ -2391,7 +2473,7 @@ html.has-site-cursor .writing-sample-backdrop * {
 }
 
 .portfolio-card-body {
-  padding: 0.15rem 0 0;
+  padding: 0.95rem 1.1rem 1.05rem;
 }
 
 .portfolio-card:hover {
@@ -2711,12 +2793,13 @@ html.has-site-cursor .writing-sample-backdrop * {
 }
 
 .portfolio-group-title {
-  margin: 0 0 0.7rem;
-  font-family: var(--font-display);
-  font-size: 1.02rem;
+  margin: 0 0 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--text-soft);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pink);
 }
 
 .portfolio-story-scroll {
@@ -4295,6 +4378,10 @@ html.has-site-cursor .writing-sample-backdrop * {
   }
 
   .portfolio-card {
+    padding: 0;
+  }
+
+  .portfolio-card-body {
     padding: 0.85rem;
   }
 
