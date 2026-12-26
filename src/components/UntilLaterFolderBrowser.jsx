@@ -91,10 +91,30 @@ function FileGlyph({ type }) {
   );
 }
 
+function evenGridColumns(count, maxCols = 4) {
+  if (count <= 1) return 1;
+  if (count <= maxCols) return count;
+  let bestC = maxCols;
+  let bestImbalance = Infinity;
+  let bestRows = Infinity;
+  for (let c = 2; c <= Math.min(maxCols, count); c += 1) {
+    const rows = Math.ceil(count / c);
+    const last = count - c * (rows - 1);
+    const imbalance = c - last;
+    if (imbalance < bestImbalance || (imbalance === bestImbalance && rows < bestRows)) {
+      bestImbalance = imbalance;
+      bestRows = rows;
+      bestC = c;
+    }
+  }
+  return bestC;
+}
+
 function FolderGrid({ items, onOpen, columns }) {
   const shown = visibleItems(items);
+  const cols = columns ?? evenGridColumns(shown.length);
   return (
-    <div className={`until-folder-grid${columns === 4 ? " until-folder-grid-4" : ""}`} role="list">
+    <div className="until-folder-grid" style={{ "--until-cols": cols }} role="list">
       {shown.map((item) => {
         const label = englishLabel(item.name);
         return (

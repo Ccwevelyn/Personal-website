@@ -120,12 +120,8 @@
 
 .until-folder-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  grid-template-columns: repeat(var(--until-cols, 4), minmax(0, 1fr));
   gap: 0.65rem;
-}
-
-.until-folder-grid-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .until-folder-item {
@@ -277,8 +273,7 @@
 }
 
 @media (max-width: 768px) {
-  .until-folder-grid,
-  .until-folder-grid-4 {
+  .until-folder-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
   }
