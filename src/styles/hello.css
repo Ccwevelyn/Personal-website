@@ -197,13 +197,16 @@ html.hello-mode.has-site-cursor * {
 
 .hello-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
   width: 100%;
   container-type: inline-size;
 }
 
 .hello-actions .hello-btn {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
   white-space: nowrap;
   padding-inline: 0.5rem;
   font-size: clamp(11px, 4.2cqi, 13.44px);
@@ -933,6 +936,35 @@ html.hello-locked body {
   margin: 0 0 0.85rem;
   border-radius: 0.7rem;
   overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .hello-sheet-body {
+    width: 100%;
+    max-width: 64rem;
+    margin-inline: auto;
+    padding: 1.5rem 2rem 2rem;
+  }
+
+  .hello-sheet-cover {
+    display: grid;
+    place-items: center;
+  }
+
+  .hello-sheet-cover img {
+    width: auto;
+    max-height: min(60svh, 40rem);
+  }
+
+  .hello-sheet .hello-video-frame {
+    aspect-ratio: auto;
+  }
+
+  .hello-sheet .hello-video-frame video {
+    height: auto;
+    max-height: min(60svh, 40rem);
+    object-fit: contain;
+  }
 }
 
 .hello-sheet h2 {
