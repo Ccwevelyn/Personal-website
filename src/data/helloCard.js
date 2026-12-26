@@ -3,12 +3,12 @@
  *
  * 常用修改：
  * 1. HELLO_SCENE          招聘 hiring / 交流 networking / 展示 showcase（只改主按钮顺序）
- * 2. HELLO_FEATURED_ID    线下想先讲的项目
- * 3. HELLO_MORE_IDS       另外 2–3 个作品
- * 4. HELLO_PROFILE        姓名、身份、问候、头像、徽记
- * 5. HELLO_LINKS          邮箱、LinkedIn、微信等；留空的项不会显示。主按钮：中文有微信则「加微信」，否则 LinkedIn
- * 6. HELLO_RESUME         中英文简历 PDF；缺哪边就藏哪边
- * 7. HELLO_PROJECTS       名片上的短介绍、封面、视频；详情仍链到 /portfolio#id
+ * 2. HELLO_SELECTED_IDS   精选四项，按时间从新到旧
+ * 3. HELLO_MORE_IDS       另外作品；空则不显示
+ * 5. HELLO_PROFILE        姓名、身份、问候、头像、徽记
+ * 6. HELLO_LINKS          邮箱、LinkedIn、微信等；留空的项不会显示
+ * 7. HELLO_RESUME         中英文简历 PDF；缺哪边就藏哪边
+ * 8. HELLO_PROJECTS       名片上的短介绍、封面、视频；详情留在 /hello 页内打开
  *
  * 二维码请始终指向 https://ccwevelyn.xyz/hello ，不要改路径。
  */
@@ -21,7 +21,7 @@ export const HELLO_SCENE = "networking";
 
 export const HELLO_SCENE_ACTIONS = {
   hiring: ["resume", "contact"],
-  networking: ["contact", "resume"],
+  networking: ["resume", "contact"],
   showcase: ["resume", "contact"],
 };
 
@@ -36,12 +36,16 @@ export const HELLO_PROFILE = {
     en: "CUI Congwen · Evelyn",
   },
   headline: {
-    zh: "计算学本科 · 关注人如何与系统一起做决定",
-    en: "Computing student · I care how people and systems decide",
+    zh: "计算学本科 · Human-Centered AI",
+    en: "Computing · Human-Centered AI",
+  },
+  focus: {
+    zh: "关注人如何与系统一起做决定。",
+    en: "How people and systems decide together.",
   },
   greeting: {
-    zh: "终于等到你。",
-    en: "There you are.",
+    zh: "很高兴刚才和你聊了聊。",
+    en: "Glad we got to talk just now.",
   },
   org: {
     zh: "澳门理工大学",
@@ -51,7 +55,7 @@ export const HELLO_PROFILE = {
     zh: "计算学本科在读",
     en: "BSc Computing",
   },
-  avatar: "/hello/avatar.png?v=3",
+  avatar: "/hello/portrait-outdoors.jpg?v=2",
   avatarAlt: {
     zh: "崔藂文的头像",
     en: "Portrait of CUI Congwen · Evelyn",
@@ -90,78 +94,150 @@ export const HELLO_RESUME = {
   en: "/hello/Congwen_Cui_CV.pdf",
 };
 
+export const HELLO_RESUME_FILENAME = {
+  zh: "CV-崔藂文.pdf",
+  en: "CV-Congwen CUI.pdf",
+};
+
 export const HELLO_VISUAL_PORTFOLIO = {
   href: "/visual-portfolio",
-  cover: "/hello/visual-portfolio-cover.jpg",
+  cover: "/hello/visual-portfolio-thumb.jpg",
   coverAlt: {
-    zh: "Visual Portfolio 封面",
-    en: "Cover of the visual portfolio",
+    zh: "图像作品集里的一格：书桌前的人",
+    en: "A panel from the visual portfolio: someone at a desk",
   },
   title: {
-    zh: "Visual Portfolio",
-    en: "Visual Portfolio",
+    zh: "图像作品集",
+    en: "Visual portfolio",
   },
   summary: {
-    zh: "把经历和作品收成可以一页页往下翻的画面。",
-    en: "Work and path, drawn as pages you scroll.",
+    zh: "翻看我的经历与作品。",
+    en: "Flip through my path and work.",
   },
 };
 
-export const HELLO_FEATURED_ID = "until-later";
-
-export const HELLO_MORE_IDS = [
-  "my-plan",
+/** 精选四项：按结束时间从新到旧；同月结束时，开始更晚的在前 */
+export const HELLO_SELECTED_IDS = [
+  "mri-thesis",
+  "until-later",
   "ai-driven-master-application",
-  "silence-love",
+  "isp-online-shopping",
 ];
+
+export const HELLO_FRONT_IDS = HELLO_SELECTED_IDS;
+
+export const HELLO_FEATURED_ID = null;
+
+export const HELLO_MORE_IDS = [];
 
 export const HELLO_PROJECTS = {
   "until-later": {
     id: "until-later",
-    cover: "/portfolio/until-later/cover.jpg",
+    cover: "/portfolio/until-later/poster.jpg?v=2",
     coverAlt: {
-      zh: "短片《Until Later》剧照：窗纱后的室内光",
-      en: "Still from Until Later: light through a window curtain",
+      zh: "短片《Until Later》封面：海边日落，标题「等以后」",
+      en: "Until Later poster: sunset on the beach, title 等以后",
     },
     title: {
-      zh: "Until Later · 等以后",
+      zh: "Until Later",
       en: "Until Later",
     },
+    category: {
+      zh: "短片",
+      en: "Film",
+    },
+    meta: {
+      zh: "编剧 · AIGC · 视频剪辑",
+      en: "Writing · AIGC · video editing",
+    },
+    period: {
+      zh: "2026.11—2026.12",
+      en: "Nov–Dec 2026",
+    },
     summary: {
-      zh: "我答应带去看世界的那只猫，后来写进了一部短片。",
-      en: "A short film about a cat I promised to take around the world.",
+      zh: "一部关于猫、陪伴与离别的 AI 辅助个人短片，由我构思故事并完成视频剪辑。",
+      en: "An AI-assisted personal short film about a cat, companionship, and loss, based on my story and edited by me.",
     },
+    skills: [
+      { zh: "编剧", en: "Writing" },
+      { zh: "AIGC", en: "AIGC" },
+      { zh: "视频剪辑", en: "Video editing" },
+    ],
     contribution: {
-      zh: "编剧、角色定妆、图生视频，并在剪映完成成片。",
-      en: "Script, character stills, image-to-video, then the cut in CapCut.",
+      zh: "独立完成编剧、AI 画面制作与视频剪辑。剪映用于成片剪辑。",
+      en: "Wrote, generated, and edited the film. CapCut was the editing tool.",
     },
+    did: {
+      zh: [
+        "做了一部关于曾答应带去看世界的那只猫的个人短片。",
+        "构思故事与叙事结构，在我的创作方向下用 LLM 起草并改稿。",
+        "做 AI 角色参考图，并用图生视频保持镜头间视觉一致。",
+        "在剪映里剪成片，用镜头选择、顺序与节奏讲故事。",
+      ],
+      en: [
+        "Created a personal short film about a cat I once promised to take around the world.",
+        "Developed the story concept and narrative structure, using an LLM to draft and refine the script under my creative direction.",
+        "Developed AI-generated character reference images and used image-to-video tools to maintain visual consistency across shots.",
+        "Edited the final film in CapCut, shaping the story through shot selection, sequencing, and pacing.",
+      ],
+    },
+    cta: "film",
     video: "/portfolio/videos/until-later.mp4",
     caption: {
-      zh: "第一人称短片：从猫来家、我去外地读书，写到那个冬天。工具用来稳住同一张脸和同一只猫；故事是我的。",
-      en: "A first-person film from the day the cat came home, through the years away at university, to that winter. The tools kept one face and one cat consistent. The story is mine.",
+      zh: "第一人称短片：从猫来家、我去外地读书，写到那个冬天。工具用来稳住同一张脸和同一只猫；成片在剪映里剪辑。故事是我的。",
+      en: "A first-person film from the day the cat came home, through the years away at university, to that winter. The tools kept one face and one cat consistent; the cut was in CapCut. The story is mine.",
     },
     href: "/portfolio#until-later",
   },
   "ai-driven-master-application": {
     id: "ai-driven-master-application",
-    cover: "/portfolio/ai-driven-master-application/readme.png",
+    cover: "/portfolio/ai-driven-master-application/cover.jpg?v=2",
+    thumb: "/hello/ai-application-cover.jpg?v=2",
+    thumbImages: ["/hello/ai-application-cover.jpg?v=2", "/portfolio/ai-driven-master-application/cover.jpg"],
     coverAlt: {
-      zh: "AI-driven Master Application 仓库说明截图",
-      en: "Screenshot of the AI-driven Master Application README",
+      zh: "申请文件夹和三张表：Programme information、Programme status、Recommendation plan",
+      en: "Application folder with Programme information, Programme status, and Recommendation plan sheets",
     },
     title: {
       zh: "AI-driven Master Application",
       en: "AI-driven Master Application",
     },
+    category: {
+      zh: "工程",
+      en: "Engineering",
+    },
+    meta: {
+      zh: "Agent Skill · 工作流 · 2026.10—2026.12",
+      en: "Agent Skill · Workflow · Oct–Dec 2026",
+    },
+    period: {
+      zh: "2026.10—2026.12",
+      en: "Oct–Dec 2026",
+    },
     summary: {
-      zh: "把我自己的硕士申请跟进过程，收成一套可再跑的流程。",
-      en: "A lived application process turned into a procedure I can run again.",
+      zh: "一个辅助硕士申请的 Agent Skill，用官网信息整理选校、申请进度与推荐信跟进表。",
+      en: "An agent skill that organizes official programme information, application progress, and recommendation tracking into three workbooks.",
     },
+    skills: [
+      { zh: "Agent Skill", en: "Agent Skill" },
+      { zh: "工作流设计", en: "Workflow design" },
+    ],
     contribution: {
-      zh: "一个文件夹、三份空白工作簿，以及「只摘官方页面」的规则。文章与 GitHub 仓库可核对。",
-      en: "One folder, three blank workbooks, and rules that only take facts from official pages. The article and GitHub repo can be checked.",
+      zh: "流程设计 · 实现",
+      en: "Workflow design · Implementation",
     },
-    video: "/portfolio/videos/application-progress-skill.mp4",
+    did: {
+      zh: [
+        "把硕士申请过程做成可复用流程：一个申请文件夹、三份空白工作簿，以及哪些信息取自院校官网的规则。",
+        "套件包含 agent skill、SKILL.md、初始化脚本，以及项目信息、申请状态、推荐信计划的空白 Excel 模板。",
+      ],
+      en: [
+        "Turned a master's application process into a repeatable workflow: one application folder, three blank workbooks, and rules for what comes from official programme pages.",
+        "The kit includes an agent skill, SKILL.md, an init script, and blank Excel templates for programme information, application status, and recommendation plans.",
+      ],
+    },
+    cta: "explore",
+    video: "/portfolio/videos/application-progress-skill.mp4?v=xlsx",
     caption: {
       zh: "Skill 只是形式：记下我实际如何跟申请，而不是发明一份漂亮流程。",
       en: "The skill is only the form: how I actually kept track, not an invented workflow.",
@@ -179,10 +255,20 @@ export const HELLO_PROJECTS = {
       zh: "My Plan",
       en: "My Plan",
     },
+    category: {
+      zh: "工程",
+      en: "Engineering",
+    },
     summary: {
       zh: "本地优先的计划工具：AI 一次只问一个缺口，再把任务写进日历。",
       en: "Local-first planner: AI asks one gap at a time, then writes tasks onto a calendar.",
     },
+    skills: [
+      { zh: "本地优先", en: "Local-first" },
+      { zh: "日历", en: "Calendar" },
+    ],
+    cta: "explore",
+    video: "/portfolio/videos/my_plan.mp4",
     href: "/portfolio#my-plan",
   },
   "silence-love": {
@@ -202,16 +288,141 @@ export const HELLO_PROJECTS = {
     },
     href: "/portfolio#silence-love",
   },
+  "mri-thesis": {
+    id: "mri-thesis",
+    cover: "/hello/mri-figure.jpg?v=1",
+    thumb: "/hello/mri-cover.jpg?v=4",
+    thumbImages: ["/hello/mri-cover.jpg?v=4", "/hello/mri-figure.jpg?v=1"],
+    coverAlt: {
+      zh: "BraTS 病例切片：真实影像、合成结果与肿瘤区域对照",
+      en: "BraTS slices comparing real scans, synthesized volumes, and tumour regions",
+    },
+    title: {
+      zh: "MRI 合成质量与下游分割",
+      en: "MRI Synthesis Quality and Downstream Segmentation",
+    },
+    category: {
+      zh: "研究",
+      en: "Research",
+    },
+    meta: {
+      zh: "本科研究 · 2026.08—至今",
+      en: "Undergraduate research · Aug 2026–present",
+    },
+    period: {
+      zh: "2026.08—至今",
+      en: "Aug 2026–present",
+    },
+    role: {
+      zh: "本科研究",
+      en: "Undergraduate research",
+    },
+    summary: {
+      zh: "一项本科研究，评估合成 MRI 的图像质量指标能否反映下游脑肿瘤分割表现。",
+      en: "An undergraduate study evaluating whether synthetic MRI quality metrics reflect downstream brain-tumor segmentation performance.",
+    },
+    skills: [
+      { zh: "统计", en: "Statistics" },
+      { zh: "Image Segmentation", en: "Image Segmentation" },
+    ],
+    contribution: {
+      zh: "用下游分割来检验合成质量指标。",
+      en: "Uses downstream segmentation to test synthesis-quality metrics.",
+    },
+    did: {
+      zh: [
+        "搭建可复现的 BraTS 评估流程：用 2.5D residual U-Net 做 T1ce 合成，再用独立下游模型分割 WT、TC、ET。",
+        "在 125 名留出患者上评估 30 个 T1ce 合成 checkpoint，比较分区图像相似度指标（PSNR、SSIM）与下游分割表现。",
+        "发现图像相似度与下游分割存在分区差异。",
+        "分析失败案例，看肿瘤大小、形态与亚区组成如何导致图像相似度与分割表现不一致。",
+      ],
+      en: [
+        "Developed a reproducible BraTS evaluation pipeline integrating a 2.5D residual U-Net for T1ce synthesis with a separate downstream model for WT, TC, and ET segmentation.",
+        "Evaluated 30 T1ce synthesis checkpoints on 125 held-out patients, comparing regional image similarity metrics (PSNR and SSIM) with downstream segmentation performance.",
+        "Identified region-specific divergence between image similarity and downstream segmentation.",
+        "Analyzed failure cases to examine how tumor size, morphology and sub-region composition contributed to disagreement between image similarity and segmentation performance.",
+      ],
+    },
+    cta: "research",
+    href: "/docs/writing-sample/Writing_Sample-MRI_Synthesis_Quality_Metrics_and_Downstream_Segmentation-CUI_Congwen.pdf",
+    pdfLabel: {
+      zh: "阅读研究摘要",
+      en: "Read the abstract",
+    },
+  },
+  "isp-online-shopping": {
+    id: "isp-online-shopping",
+    cover: "/portfolio/isp/cover.png?v=3",
+    coverAlt: {
+      zh: "线上购物系统架构图与实体关系图",
+      en: "Online shopping system architecture beside the entity-relationship diagram",
+    },
+    title: {
+      zh: "信息系统项目",
+      en: "Information System Project",
+    },
+    category: {
+      zh: "课程项目",
+      en: "Coursework",
+    },
+    meta: {
+      zh: "项目经理 · 带队 · 2026.01—2026.05",
+      en: "Project Manager · Team lead · Jan–May 2026",
+    },
+    period: {
+      zh: "2026.01—2026.05",
+      en: "Jan–May 2026",
+    },
+    role: {
+      zh: "项目经理 · 带队",
+      en: "Project Manager · Team lead",
+    },
+    summary: {
+      zh: "负责购物系统的规划与架构。",
+      en: "Planning and architecture for an online shopping system.",
+    },
+    skills: [
+      { zh: "规划", en: "Planning" },
+      { zh: "架构", en: "Architecture" },
+    ],
+    contribution: {
+      zh: "负责规划、需求到架构的文档。",
+      en: "Wrote the planning, requirements, and architecture docs.",
+    },
+    did: {
+      zh: [
+        "负责线上购物系统的项目规划、任务分配与进度跟踪，协调组内分工并与导师沟通。",
+        "做需求分析，用 C4 模型、数据库建模与动态交互模型设计系统架构。",
+        "规划并执行单元测试与集成测试，含负向用例与客户端-服务器交互验证，并在开发全程维护文档。",
+      ],
+      en: [
+        "Led project planning, task allocation and progress tracking for a fully functional online shopping system, coordinating team responsibilities and communication with the mentor.",
+        "Performed requirements analysis and designed the system architecture using the C4 model, database modeling, and dynamic interaction models.",
+        "Planned and executed unit and integration testing, including negative test cases and client-server interaction validation, while maintaining system documentation throughout development.",
+      ],
+    },
+    cta: "explore",
+    href: "/docs/writing-sample/COMP3114_Information_System_Project_Design_CUI_Congwen.pdf",
+    pdfLabel: {
+      zh: "查看系统设计摘录",
+      en: "Open the design excerpt",
+    },
+  },
 };
 
 export const HELLO_ABOUT = {
+  photo: "/hello/about.jpg",
+  photoAlt: {
+    zh: "崔藂文站在窗边，窗外是湖和山",
+    en: "CUI Congwen standing by a window looking out to a lake and mountains",
+  },
   body: {
-    zh: "我在澳门理工大学读计算学本科。实习里做过企业 AI Agent 的工作流与检索路由，也做过临床筛查相关的软件与测试。我关心系统如何先读懂人的状态，再决定要不要介入。",
-    en: "I'm a Computing student at Macao Polytechnic University. Internships have included enterprise AI Agent workflows and retrieval routing, and software work around clinical screening. I care about systems that read a person's state first, then decide whether to step in.",
+    zh: "你好呀！我是 Evelyn，也叫崔藂文，在澳门理工大学读计算学本科。我喜欢把好奇心变成可以动手做的项目，也习惯带着同理心与数据看问题。从 AI Agent、医学影像到无障碍交互和疲劳感知，我一直关注人如何与智能系统一起做决定。",
+    en: "Hello! I’m Evelyn, also known as Congwen CUI, a Computing student at Macao Polytechnic University. I turn curiosity into projects and approach problems with empathy and an eye for data. Across AI agents, medical imaging, accessibility, and fatigue sensing, I explore how people and intelligent systems make decisions together.",
   },
   lookingFor: {
-    zh: "目前在申请硕士，希望继续走 Human-Centered AI：情感计算、辅助系统，以及人仍主导的 Agent。",
-    en: "I'm applying for a master's, and want to keep going in Human-Centered AI — affective computing, assistive systems, and agents that leave the person in charge.",
+    zh: "这些经历让我看到：人的需求、数据证据与系统限制，并不总指向同一个答案。我希望继续学习 Human-Centered AI，做出理解人的处境、支持自主选择，也值得信任的系统。目前正在申请相关硕士项目。",
+    en: "These experiences have shown me that human needs, evidence, and system constraints do not always point in the same direction. I’m applying for a master’s to pursue Human-Centered AI and build trustworthy systems that understand people’s circumstances and support their choices.",
   },
 };
 
@@ -222,26 +433,39 @@ export const HELLO_COPY = {
     langSwitch: "界面语言",
     resume: "查看简历",
     contact: "LinkedIn",
-    wechat: "加微信",
+    wechat: "复制微信号",
+    wechatCopied: "微信号已复制，打开微信 → 添加朋友",
+    wechatCopyFailed: "复制失败，请再试一次",
     linkedin: "LinkedIn",
     email: "邮箱",
     github: "GitHub",
     website: "个人网站",
-    visual: "作品集",
-    openVisual: "翻看",
+    visual: "图像作品集",
+    openVisual: "查看图像作品集",
+    front: "精选作品",
     back: "返回",
-    openVisualPdf: "打开 PDF",
     visualLoading: "正在载入…",
-    featured: "我最近在做",
-    watch: "观看演示",
+    featured: "精选作品",
+    watch: "观看短片",
     viewProject: "查看项目",
+    playDemo: "观看演示",
+    readResearch: "查看研究摘要",
+    pdfLoading: "正在打开…",
+    pdfError: "预览打不开。请下载后再打开。",
+    playVideo: "播放",
     more: "更多作品",
+    moreLead: "其余项目在完整作品集里。",
+    moreCta: "打开完整作品集",
     details: "详情",
+    whatIDid: "我做了什么",
     about: "关于我",
     fullSite: "访问完整个人网站",
-    contactTitle: "联系方式",
-    downloadResume: "下载 PDF",
+    scrollAbout: "关于我与联系",
+    contactTitle: "联系与分享",
+    downloadResume: "下载",
     otherResume: "英文简历",
+    zhResume: "中文简历",
+    enResume: "英文简历",
     share: "分享此页",
     copied: "链接已复制",
     copyFailed: "复制失败，请手动复制地址栏链接",
@@ -249,9 +473,9 @@ export const HELLO_COPY = {
     resumeTitle: "简历",
     resumeFallback: "当前为英文简历",
     close: "关闭",
-    openPdf: "在新标签打开",
+    openPdf: "打开文件",
     videoSummary: "影片概要",
-    playVideo: "加载并播放演示",
+    scrollSelected: "看精选作品",
   },
   en: {
     langZh: "中文",
@@ -259,26 +483,39 @@ export const HELLO_COPY = {
     langSwitch: "Language",
     resume: "View resume",
     contact: "LinkedIn",
-    wechat: "WeChat",
+    wechat: "Copy WeChat ID",
+    wechatCopied: "WeChat ID copied. Open WeChat → Add friends",
+    wechatCopyFailed: "Could not copy. Please try again.",
     linkedin: "LinkedIn",
     email: "Email",
     github: "GitHub",
     website: "Website",
-    visual: "Portfolio",
-    openVisual: "Open",
+    visual: "Visual portfolio",
+    openVisual: "View visual portfolio",
+    front: "Selected work",
     back: "Back",
-    openVisualPdf: "Open PDF",
     visualLoading: "Loading…",
-    featured: "What I’m working on",
-    watch: "Watch demo",
-    viewProject: "View project",
-    more: "Selected work",
+    featured: "Selected work",
+    watch: "Watch film",
+    viewProject: "Explore project",
+    playDemo: "Watch demo",
+    readResearch: "Read the abstract",
+    pdfLoading: "Opening…",
+    pdfError: "Preview could not load. Download it instead.",
+    playVideo: "Play",
+    more: "More work",
+    moreLead: "The rest of the work lives on the full site.",
+    moreCta: "Open the full portfolio",
     details: "Details",
+    whatIDid: "What I did",
     about: "About",
     fullSite: "Open the full site",
-    contactTitle: "Contact",
-    downloadResume: "Download PDF",
+    scrollAbout: "About & contact",
+    contactTitle: "Contact & share",
+    downloadResume: "Download",
     otherResume: "中文简历",
+    zhResume: "中文简历",
+    enResume: "English resume",
     share: "Share",
     copied: "Link copied",
     copyFailed: "Could not copy. Please copy the URL from the address bar.",
@@ -286,9 +523,9 @@ export const HELLO_COPY = {
     resumeTitle: "Resume",
     resumeFallback: "English resume",
     close: "Close",
-    openPdf: "Open in new tab",
+    openPdf: "Open file",
     videoSummary: "Synopsis",
-    playVideo: "Load and play demo",
+    scrollSelected: "Selected work",
   },
 };
 
@@ -310,8 +547,16 @@ export function getPrimaryActions() {
   return HELLO_SCENE_ACTIONS[HELLO_SCENE] ?? HELLO_SCENE_ACTIONS.networking;
 }
 
+export function getSelectedProjects() {
+  return HELLO_SELECTED_IDS.map((id) => HELLO_PROJECTS[id]).filter(Boolean);
+}
+
+export function getFrontProjects() {
+  return getSelectedProjects();
+}
+
 export function getFeaturedProject() {
-  return HELLO_PROJECTS[HELLO_FEATURED_ID] ?? null;
+  return HELLO_FEATURED_ID ? HELLO_PROJECTS[HELLO_FEATURED_ID] ?? null : null;
 }
 
 export function getMoreProjects() {
@@ -383,16 +628,48 @@ export function buildVCard(lang = "en") {
   return `${lines.filter(Boolean).join("\r\n")}\r\n`;
 }
 
+function isHttpOrWeixinUrl(value) {
+  return /^(https?:|weixin:)/i.test(String(value || "").trim());
+}
+
+/** 微信尚未单独成号时，用站点已公开的手机号，方便微信「按手机号添加」。 */
+export function getWechatCopyValue() {
+  const wechat = String(HELLO_LINKS.wechat || "").trim();
+  if (wechat && !isHttpOrWeixinUrl(wechat)) return wechat;
+  const tel = String(HELLO_LINKS.phoneTel || "").replace(/\s+/g, "");
+  if (tel.startsWith("+86")) return tel.slice(3);
+  if (tel) return tel.replace(/^\+/, "");
+  return String(HELLO_LINKS.phone || "").replace(/\s+/g, "") || HELLO_LINKS.email || "";
+}
+
 export function getConnectAction(lang) {
   const copy = HELLO_COPY[lang] ?? HELLO_COPY.en;
-  if (lang === "zh" && HELLO_LINKS.wechat) {
-    return {
-      id: "wechat",
-      href: HELLO_LINKS.wechat,
-      label: copy.wechat,
-      external: true,
-    };
+  const wechat = String(HELLO_LINKS.wechat || "").trim();
+  const preferWechat = lang === "zh" || Boolean(wechat);
+
+  if (preferWechat) {
+    if (isHttpOrWeixinUrl(wechat)) {
+      return {
+        id: "wechat",
+        href: wechat,
+        label: copy.wechat,
+        external: true,
+      };
+    }
+    const copyValue = getWechatCopyValue();
+    if (copyValue) {
+      return {
+        id: "wechat",
+        href: null,
+        copyValue,
+        label: copy.wechat,
+        copied: copy.wechatCopied,
+        copyFailed: copy.wechatCopyFailed,
+        external: false,
+      };
+    }
   }
+
   if (HELLO_LINKS.linkedin) {
     return {
       id: "linkedin",
@@ -401,14 +678,7 @@ export function getConnectAction(lang) {
       external: true,
     };
   }
-  if (HELLO_LINKS.wechat) {
-    return {
-      id: "wechat",
-      href: HELLO_LINKS.wechat,
-      label: copy.wechat,
-      external: true,
-    };
-  }
+
   return null;
 }
 
@@ -478,7 +748,7 @@ export const HELLO_PLACEHOLDERS = [
     id: "avatar",
     ready: true,
     where: "src/data/helloCard.js → HELLO_PROFILE.avatar",
-    need: "头像路径；当前为 /hello/avatar.png",
+    need: "头像路径；当前为 /hello/portrait-outdoors.jpg",
   },
   {
     id: "emblem",

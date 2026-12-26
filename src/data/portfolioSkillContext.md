@@ -5,75 +5,25 @@ Use it when visitors ask about projects, ISP leadership/modeling, or my views on
 
 ---
 
-# Pending
+# Selected
 
-## Meeting in a Parallel Time
-Section: Pending
-ID: meet-parallel
-
-**Format:** Web · AI persona group chat
-
-**Focus:** Human-in-the-loop · persona learning
-
-**Summary:** A cream, minimal group chat where thirteen classmates keep talking as AI personas. In Rewrite you speak as yourself; those lines are stored in your persona and steer how the AI talks for that seat later. The hard part is reply choice: in real life there is often no tidy rule for who answers whom.
-
-**Details:**
-Meeting in a Parallel Time (Meet Parallel)
-
-Cream, minimal web UI. Thirteen classmates from a WeChat group keep talking as AI personas. Watch lets you observe; Rewrite lets you log in and take your own seat.
-
-When you speak in Rewrite, those lines are saved into that person’s persona. Rebuild / character summaries pull them into the next prompts, so the AI’s later speech for that seat follows your real wording and habits, not only the original scrape.
-
-Stuck problem: there is often no objective rule for who replies to whom. Preference and “I tend to answer this person after their message” sit outside simple online-hour stats. That is closer to conversation structure modeling and participant responsivity than to a scheduling script. Until that layer is better, the group chat feels off.
-
-Repo: https://github.com/Ccwevelyn/Meet-parallel
-
-
----
-
-## Thinking Twice
-Section: Pending
-ID: thinking-twice
-
-**Format:** Cursor Skill · decision gate
-
-**Focus:** Pause agency · make humans think again
-
-**Summary:** Built because full agent autonomy made me lose the plot. It should pause only when a high-impact step needs my tradeoff — and the open problem is that stop timing is still wrong too often.
-
-**Details:**
-Thinking Twice
-
-Why it exists: full agent runs left me unsure what was happening. I want pauses that force a tradeoff into the open before high-impact work, not an agent that decides for me.
-
-What runs: read the full thread; honor an existing tradeoff; mirror by default; ask one short question only when high-impact work is about to run and context still has no why.
-
-Problem now: interrupt timing. Wrong stops feel like burden; missing stops let the agent runaway. Separating “ask the human” from “just draft” is the open work.
-
-Open work: better stop calibration; clearer split between human decisions and AI drafting; questions that ask intent without growing into a checklist.
-
-
----
-
-# Shipped
-
-## Software / App
+## Working with AI
 
 ## AI-driven Master Application
-Section: Software / App
+Section: Working with AI
 ID: ai-driven-master-application
 
 **Format:** Agent Skill
 
 **Focus:** A lived process turned into steps I can run again
 
-**Summary:** While applying to several master's programmes, I looked back at how I was actually keeping track and turned that into a procedure I can run again. The skill is only the form: one folder, three blank workbooks, and rules for what comes from the official page.
+**Summary:** While applying to several master's programmes, I turned how I kept track into a process I can run again. The work is the tradeoff: what to take from the official page, what to leave out, and how to keep programmes comparable. The skill is the form: one folder, three blank workbooks, and those rules.
 
 
 ---
 
 ## My Plan
-Section: Software / App
+Section: Working with AI
 ID: my-plan
 
 **Format:** Web App / DeepSeek API · Local-First
@@ -220,83 +170,139 @@ My_Plan/
 
 ---
 
-## Operating System Simulation: Interactive Command-Line Interface Implemented with Batch Files
-Section: Software / App
-ID: os-cli
+## Image-Based English Vocabulary Learning App
+Section: Working with AI
+ID: english-vocab
 
-**Format:** Operating Systems Coursework
+**Format:** Expo / Google Vision API
 
-**Focus:** CLI simulation and command orchestration
+**Focus:** Image learning + translation + TTS
 
-**Summary:** Operating Systems coursework: common commands packed into a batch-file setup for an interactive CLI.
+**Summary:** Expo app for learning English words from photos: Google Vision for recognition, plus translation and text-to-speech.
 
-**Details:** Coursework for Operating Systems. I packed common commands into a batch-file setup so you get an interactive CLI with a few extra features.
+**Details:** An Expo mobile app for English vocabulary. You photograph an object, Google Vision reads the word, then the app translates and speaks it aloud.
+
+### README (English Vocab App)
+
+# Vocab App - English Vocabulary Learning
+
+A mobile app built with Expo for learning English vocabulary. It uses Google Vision for image recognition, then translation and text-to-speech.
+
+## Features
+
+- **Camera Recognition**: Take photos or select from gallery to identify English words and objects
+- **Translation**: Automatic translation from English to Chinese using Google Translate API
+- **Text-to-Speech**: Pronunciation playback using Google TTS API
+- **Word Management**: Save, organize, and manage learned vocabulary
+- **Categories**: Organize words into custom categories
+- **Search & Filter**: Find words quickly with search and category filters
+- **Dark/Light Theme**: Switch between themes
+- **Offline Storage**: All data stored locally using AsyncStorage
+
+## Project Structure
+
+```
+vocab-app/
+├── App.js                               # Main app component
+├── components/
+│   └── WordCard.js                      # Reusable word display component
+├── constants/
+│   ├── colors.js                        # Theme colors and styling
+│   └── strings.js                       # App text and translations
+├── hooks/
+│   └── useTheme.js                      # Theme management hook
+├── navigation/
+│   └── BottomTabs.js                    # Bottom tab navigation
+├── screens/
+│   ├── CameraScreen.js                  # Camera and image recognition
+│   ├── HomeScreen.js                    # Home dashboard
+│   ├── WordbookScreen.js                # Word management
+│   └── SettingsScreen.js                # App settings
+├── services/
+│   ├── visionService.js                 # Google Vision API integration
+│   ├── translateService.js              # Google Translate API integration
+│   └── ttsService.js                    # Google TTS API integration
+└── storage/
+    └── wordbookStorage.js               # Local data storage
+```
+
+## Usage
+
+### Taking Photos and Learning Words
+
+1. Open the app and go to the **Camera** tab
+2. Take a photo or select from gallery
+3. The app will automatically detect English words and objects
+4. View translations and listen to pronunciations
+5. Save interesting words to your wordbook
+
+### Managing Your Wordbook
+
+1. Go to the **Wordbook** tab
+2. View all your saved words
+3. Use search to find specific words
+4. Filter by categories (All, Recent, Favorites)
+5. Tap words to hear pronunciation
+6. Mark words as favorites
+7. Delete words you no longer need
+
+### Customizing Settings
+
+1. Go to the **Settings** tab
+2. Switch between light and dark themes
+3. Enable/disable notifications
+4. Configure audio and vibration settings
+5. Export/import your data
+6. Clear all data if needed
+
 
 
 ---
 
-## Exchange Rate Website
-Section: Software / App
-ID: exchange-rate
+## Film & interaction
 
-**Format:** Frontend Fundamentals · 100% Hand-Coded
+## Until Later
+Section: Film & interaction
+ID: until-later
 
-**Focus:** Strong baseline before AI-first workflows
+**Format:** AIGC short film / CapCut
 
-**Summary:** Early coursework site I built by hand in HTML, CSS, and JavaScript, before I leaned on heavier tooling.
+**Focus:** Script, character stills, image-to-video, then the cut
 
-**Special Thoughts:**
-Most projects on this site only show a short demo video. For this one I wanted space for why I built it. Unlike many of my later projects, this site does not use AI.
+**Summary:** A short film I made about a cat I promised to take around the world. I wrote the script first, locked the character stills, generated each shot, turned those stills into video, and cut the film in CapCut.
 
-I made it in the first semester of sophomore year for a summer-program selection. The brief was a currency exchange website. I spent about two months learning HTML, CSS, and JavaScript from scratch, then built the site.
+**Details:**
+Until Later is a first-person film. I speak to the cat from the day the cat came home, through the years I was away at university, to the winter the cat died. The promises stay unfinished: travel, a room near school, the next time I come home.
 
-I keep it here on purpose. AI is useful for speed, but I still think you need the basics first. Skipping fundamentals and jumping straight into AI tools is a habit I do not want.
-
-The site itself is simple: no fancy frameworks, and some features are just basic pieces stacked together without a sharp user target. That is fine. It marks where I started in CS, so it stays.
-
-### README (Exchange Rate Site)
-
-# Project introduction
-This is a web page that queries real-time exchange rate conversion through the call api. 
-<br>The user can select the country and the amount of the query, and the page will output the query result.
-
-# User instruction
-The mini-project is mainly composed of three pages: **light query page**, **dark query page** and **historical query record**.
-From the navigation bar, you can select a page to access.
-   Comparison      |       Light Mode                                        |       Dark Mode
---------------     | ----------------------                       | ------------------
-Country selection  | SELECT from the options                                 |    TYPE your choice (Enter the first letter of the country to automatically associate the country that can be queried.)
-  Plot             | Dynamically generated according to the selected country |Static rotation chart showing common country exchange rate movements
-   Audio           |Read what the mouse clicks on| Click anywhere on the page to play background music
-
-***
-
-In addition, the query page also has the following functions.
-* After the country is selected, the corresponding flag changes.
-* Quick query of common exchange rates.
-* Feedback on incorrect queries. (eg, In Dark Mode, if the entered country is not exist, and the query will not allowed.)
-
-***
-
- 
- * **Historical query record**
-<br>The query records that record the user history, note, do not contain the results of quick queries
-
-### Personal thoughts (Exchange Rate)
-
-Most projects on this site only show a short demo video. For this one I wanted space for why I built it. Unlike many of my later projects, this site does not use AI.
-
-I made it in the first semester of sophomore year for a summer-program selection. The brief was a currency exchange website. I spent about two months learning HTML, CSS, and JavaScript from scratch, then built the site.
-
-I keep it here on purpose. AI is useful for speed, but I still think you need the basics first. Skipping fundamentals and jumping straight into AI tools is a habit I do not want.
-
-The site itself is simple: no fancy frameworks, and some features are just basic pieces stacked together without a sharp user target. That is fine. It marks where I started in CS, so it stays.
+Pipeline: script → character stills and key frames with GPT-Image-2.5-Sunburst → image-to-video clips with Seedance 2.5 → CapCut edit (order, titles, color, voice, music).
 
 
 ---
+
+## Silence Love
+Section: Film & interaction
+ID: silence-love
+
+**Format:** TouchDesigner / MediaPipe Gesture Control
+
+**Focus:** Hand-gesture interaction — emotion beyond sound
+
+**Summary:** Multilingual "I love you" lines gather into a live sign-language gesture, read in real time with MediaPipe and shown without voice.
+
+**Details:**
+"I love you" shows up in many languages and scripts. In the piece those phrases gather into one shared visual field.
+
+You stand in front of the camera and sign. MediaPipe reads the hands in real time and drives the TouchDesigner field. The climax is the sign-language "I love you" gesture: the body is the input, not the voice.
+
+I wanted a version of that sentence you can see without hearing it.
+
+
+---
+
+## Decisions & teams
 
 ## Information System Project: Online Shopping System
-Section: Software / App
+Section: Decisions & teams
 ID: isp-online-shopping
 
 **Format:** Group Coursework / Information Systems
@@ -388,7 +394,7 @@ Unit and integration testing in the final report, with screenshots and results m
 ---
 
 ## Naive Application
-Section: Software / App
+Section: Decisions & teams
 ID: naive-application
 
 **Format:** Web App / Multiple Criteria Analysis
@@ -400,119 +406,60 @@ ID: naive-application
 
 ---
 
-## Film / AIGC
+# Other work
 
-## Until Later
-Section: Film / AIGC
-ID: until-later
+## Thinking Twice
+Section: Other work
+ID: thinking-twice
 
-**Format:** AIGC short film / CapCut
+**Format:** Cursor Skill · decision gate
 
-**Focus:** Script, character stills, image-to-video, then the cut
+**Focus:** Pause agency · make humans think again
 
-**Summary:** A short film I made about a cat I promised to take around the world. I wrote the script first, locked the character stills, generated each shot, turned those stills into video, and cut the film in CapCut.
+**Summary:** Built because full agent autonomy made me lose the plot. It should pause only when a high-impact step needs my tradeoff — and the open problem is that stop timing is still wrong too often.
 
 **Details:**
-Until Later is a first-person film. I speak to the cat from the day the cat came home, through the years I was away at university, to the winter the cat died. The promises stay unfinished: travel, a room near school, the next time I come home.
+Thinking Twice
 
-Pipeline: script → character stills and key frames with GPT-Image-2.5-Sunburst → image-to-video clips with Seedance 2.5 → CapCut edit (order, titles, color, voice, music).
+Why it exists: full agent runs left me unsure what was happening. I want pauses that force a tradeoff into the open before high-impact work, not an agent that decides for me.
+
+What runs: read the full thread; honor an existing tradeoff; mirror by default; ask one short question only when high-impact work is about to run and context still has no why.
+
+Problem now: interrupt timing. Wrong stops feel like burden; missing stops let the agent runaway. Separating “ask the human” from “just draft” is the open work.
+
+Open work: better stop calibration; clearer split between human decisions and AI drafting; questions that ask intent without growing into a checklist.
+
+
+---
+
+## Meeting in a Parallel Time
+Section: Other work
+ID: meet-parallel
+
+**Format:** Web · AI persona group chat
+
+**Focus:** Human-in-the-loop · persona learning
+
+**Summary:** A cream, minimal group chat where thirteen classmates keep talking as AI personas. In Rewrite you speak as yourself; those lines are stored in your persona and steer how the AI talks for that seat later. The hard part is reply choice: in real life there is often no tidy rule for who answers whom.
+
+**Details:**
+Meeting in a Parallel Time (Meet Parallel)
+
+Cream, minimal web UI. Thirteen classmates from a WeChat group keep talking as AI personas. Watch lets you observe; Rewrite lets you log in and take your own seat.
+
+When you speak in Rewrite, those lines are saved into that person’s persona. Rebuild / character summaries pull them into the next prompts, so the AI’s later speech for that seat follows your real wording and habits, not only the original scrape.
+
+Stuck problem: there is often no objective rule for who replies to whom. Preference and “I tend to answer this person after their message” sit outside simple online-hour stats. That is closer to conversation structure modeling and participant responsivity than to a scheduling script. Until that layer is better, the group chat feels off.
+
+Repo: https://github.com/Ccwevelyn/Meet-parallel
 
 
 ---
 
-## WeChat / App
-
-## Image-Based English Vocabulary Learning App
-Section: WeChat / App
-ID: english-vocab
-
-**Format:** Expo / Google Vision API
-
-**Focus:** Image learning + translation + TTS
-
-**Summary:** Expo app for learning English words from photos: Google Vision for recognition, plus translation and text-to-speech.
-
-**Details:** An Expo mobile app for English vocabulary. You photograph an object, Google Vision reads the word, then the app translates and speaks it aloud.
-
-### README (English Vocab App)
-
-# Vocab App - English Vocabulary Learning
-
-A mobile app built with Expo for learning English vocabulary. It uses Google Vision for image recognition, then translation and text-to-speech.
-
-## Features
-
-- **Camera Recognition**: Take photos or select from gallery to identify English words and objects
-- **Translation**: Automatic translation from English to Chinese using Google Translate API
-- **Text-to-Speech**: Pronunciation playback using Google TTS API
-- **Word Management**: Save, organize, and manage learned vocabulary
-- **Categories**: Organize words into custom categories
-- **Search & Filter**: Find words quickly with search and category filters
-- **Dark/Light Theme**: Switch between themes
-- **Offline Storage**: All data stored locally using AsyncStorage
-
-## Project Structure
-
-```
-vocab-app/
-├── App.js                               # Main app component
-├── components/
-│   └── WordCard.js                      # Reusable word display component
-├── constants/
-│   ├── colors.js                        # Theme colors and styling
-│   └── strings.js                       # App text and translations
-├── hooks/
-│   └── useTheme.js                      # Theme management hook
-├── navigation/
-│   └── BottomTabs.js                    # Bottom tab navigation
-├── screens/
-│   ├── CameraScreen.js                  # Camera and image recognition
-│   ├── HomeScreen.js                    # Home dashboard
-│   ├── WordbookScreen.js                # Word management
-│   └── SettingsScreen.js                # App settings
-├── services/
-│   ├── visionService.js                 # Google Vision API integration
-│   ├── translateService.js              # Google Translate API integration
-│   └── ttsService.js                    # Google TTS API integration
-└── storage/
-    └── wordbookStorage.js               # Local data storage
-```
-
-## Usage
-
-### Taking Photos and Learning Words
-
-1. Open the app and go to the **Camera** tab
-2. Take a photo or select from gallery
-3. The app will automatically detect English words and objects
-4. View translations and listen to pronunciations
-5. Save interesting words to your wordbook
-
-### Managing Your Wordbook
-
-1. Go to the **Wordbook** tab
-2. View all your saved words
-3. Use search to find specific words
-4. Filter by categories (All, Recent, Favorites)
-5. Tap words to hear pronunciation
-6. Mark words as favorites
-7. Delete words you no longer need
-
-### Customizing Settings
-
-1. Go to the **Settings** tab
-2. Switch between light and dark themes
-3. Enable/disable notifications
-4. Configure audio and vibration settings
-5. Export/import your data
-6. Clear all data if needed
-
-
-
----
+# Early work
 
 ## Eat-What Mini Program
-Section: WeChat / App
+Section: Early work
 ID: eat-what
 
 **Format:** WeChat Mini Program / Gaode Maps (Amap) API
@@ -533,30 +480,83 @@ Restaurant names and addresses come from the Gaode Maps (高德) nearby-search A
 
 ---
 
-## HCI & TouchDesigner
+## Exchange Rate Website
+Section: Early work
+ID: exchange-rate
 
-## Silence Love
-Section: HCI & TouchDesigner
-ID: silence-love
+**Format:** Frontend Fundamentals · 100% Hand-Coded
 
-**Format:** TouchDesigner / MediaPipe Gesture Control
+**Focus:** Strong baseline before AI-first workflows
 
-**Focus:** Hand-gesture interaction — emotion beyond sound
+**Summary:** Early coursework site I built by hand in HTML, CSS, and JavaScript, before I leaned on heavier tooling.
 
-**Summary:** Multilingual "I love you" lines gather into a live sign-language gesture, read in real time with MediaPipe and shown without voice.
+**Special Thoughts:**
+Most projects on this site only show a short demo video. For this one I wanted space for why I built it. Unlike many of my later projects, this site does not use AI.
 
-**Details:**
-"I love you" shows up in many languages and scripts. In the piece those phrases gather into one shared visual field.
+I made it in the first semester of sophomore year for a summer-program selection. The brief was a currency exchange website. I spent about two months learning HTML, CSS, and JavaScript from scratch, then built the site.
 
-MediaPipe tracks the performer's hands and drives the TouchDesigner visuals. The climax is the sign-language "I love you" gesture, read as input instead of speech.
+I keep it here on purpose. AI is useful for speed, but I still think you need the basics first. Skipping fundamentals and jumping straight into AI tools is a habit I do not want.
 
-I wanted a version of that sentence you can see without hearing it.
+The site itself is simple: no fancy frameworks, and some features are just basic pieces stacked together without a sharp user target. That is fine. It marks where I started in CS, so it stays.
+
+### README (Exchange Rate Site)
+
+# Project introduction
+This is a web page that queries real-time exchange rate conversion through the call api.
+<br>The user can select the country and the amount of the query, and the page will output the query result.
+
+# User instruction
+The mini-project is mainly composed of three pages: **light query page**, **dark query page** and **historical query record**.
+From the navigation bar, you can select a page to access.
+   Comparison      |       Light Mode                                        |       Dark Mode
+--------------     | ----------------------                       | ------------------
+Country selection  | SELECT from the options                                 |    TYPE your choice (Enter the first letter of the country to automatically associate the country that can be queried.)
+  Plot             | Dynamically generated according to the selected country |Static rotation chart showing common country exchange rate movements
+   Audio           |Read what the mouse clicks on| Click anywhere on the page to play background music
+
+***
+
+In addition, the query page also has the following functions.
+* After the country is selected, the corresponding flag changes.
+* Quick query of common exchange rates.
+* Feedback on incorrect queries. (eg, In Dark Mode, if the entered country is not exist, and the query will not allowed.)
+
+***
+
+
+ * **Historical query record**
+<br>The query records that record the user history, note, do not contain the results of quick queries
+
+### Personal thoughts (Exchange Rate)
+
+Most projects on this site only show a short demo video. For this one I wanted space for why I built it. Unlike many of my later projects, this site does not use AI.
+
+I made it in the first semester of sophomore year for a summer-program selection. The brief was a currency exchange website. I spent about two months learning HTML, CSS, and JavaScript from scratch, then built the site.
+
+I keep it here on purpose. AI is useful for speed, but I still think you need the basics first. Skipping fundamentals and jumping straight into AI tools is a habit I do not want.
+
+The site itself is simple: no fancy frameworks, and some features are just basic pieces stacked together without a sharp user target. That is fine. It marks where I started in CS, so it stays.
+
+
+---
+
+## Operating System Simulation: Interactive Command-Line Interface Implemented with Batch Files
+Section: Early work
+ID: os-cli
+
+**Format:** Operating Systems Coursework
+
+**Focus:** CLI simulation and command orchestration
+
+**Summary:** Operating Systems coursework: common commands packed into a batch-file setup for an interactive CLI.
+
+**Details:** Coursework for Operating Systems. I packed common commands into a batch-file setup so you get an interactive CLI with a few extra features.
 
 
 ---
 
 ## Rainbow Ribbon (Audio Reactive)
-Section: HCI & TouchDesigner
+Section: Early work
 ID: rainbow-ribbon
 
 **Format:** TouchDesigner / Audio Reactive

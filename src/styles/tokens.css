@@ -86,12 +86,12 @@ body::after {
 
 html.hello-mode {
   color-scheme: light;
-  background: #f3eee5;
+  background: #fafafa;
 }
 
 html.hello-mode body {
-  color: #2a2724;
-  background: #f3eee5;
+  color: #051a24;
+  background: #fafafa;
 }
 
 html.hello-mode body::after {

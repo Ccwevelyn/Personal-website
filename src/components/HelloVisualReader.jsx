@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect } from "react";
-import { STORY_PANELS_PDF } from "./storyPanelsMedia";
 
 const StoryPanelsViewer = lazy(() =>
   import("./interact/StoryPanelsViewer").then((module) => ({
@@ -34,14 +33,7 @@ export function HelloVisualReader({ open, onClose, copy, title }) {
           {copy.back}
         </button>
         <p className="hello-reader-title">{title}</p>
-        <a
-          className="hello-reader-pdf"
-          href={STORY_PANELS_PDF}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {copy.openVisualPdf}
-        </a>
+        <span className="hello-reader-bar-end" aria-hidden="true" />
       </header>
       <div className="hello-reader-body">
         <Suspense fallback={<p className="hello-reader-status">{copy.visualLoading}</p>}>
