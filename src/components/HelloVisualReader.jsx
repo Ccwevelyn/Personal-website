@@ -6,6 +6,20 @@ const StoryPanelsViewer = lazy(() =>
   })),
 );
 
+function ReaderCloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"
+      />
+    </svg>
+  );
+}
+
 export function HelloVisualReader({ open, onClose, copy, title }) {
   useEffect(() => {
     if (!open) return undefined;
@@ -29,11 +43,11 @@ export function HelloVisualReader({ open, onClose, copy, title }) {
   return (
     <div className="hello-reader" role="dialog" aria-modal="true" aria-label={title}>
       <header className="hello-reader-bar">
-        <button type="button" className="hello-reader-back" onClick={onClose}>
-          {copy.back}
-        </button>
+        <span aria-hidden="true" />
         <p className="hello-reader-title">{title}</p>
-        <span className="hello-reader-bar-end" aria-hidden="true" />
+        <button type="button" className="hello-reader-close" onClick={onClose} aria-label={copy.close}>
+          <ReaderCloseIcon />
+        </button>
       </header>
       <div className="hello-reader-body">
         <Suspense fallback={<p className="hello-reader-status">{copy.visualLoading}</p>}>

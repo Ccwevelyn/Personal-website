@@ -1225,7 +1225,7 @@ html.hello-locked body {
 
 .hello-reader-bar {
   display: grid;
-  grid-template-columns: 4.5rem 1fr 4.5rem;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 0.6rem;
   min-height: 3rem;
@@ -1234,19 +1234,35 @@ html.hello-locked body {
   border-bottom: 1px solid var(--hello-line);
 }
 
-.hello-reader-back {
+.hello-reader-close {
   appearance: none;
-  border: 0;
-  background: none;
-  color: var(--hello-ink);
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  min-height: 2.4rem;
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: 2.65rem;
+  height: 2.65rem;
+  min-width: 2.65rem;
+  min-height: 2.65rem;
   padding: 0;
+  border: 1px solid var(--hello-ink);
+  border-radius: 50%;
+  background: var(--hello-paper);
+  color: var(--hello-ink);
   cursor: pointer;
-  text-decoration: none;
-  justify-self: start;
+  line-height: 0;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.hello-reader-close:hover,
+.hello-reader-close:focus-visible {
+  background: var(--hello-ink);
+  color: var(--hello-paper);
+}
+
+.hello-reader-close svg {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
 }
 
 .hello-reader-title {
