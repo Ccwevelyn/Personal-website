@@ -9,6 +9,8 @@ import {
   HELLO_LINKS,
   HELLO_OG,
   HELLO_PROFILE,
+  HELLO_COMMUNITY_IDS,
+  HELLO_PROJECTS,
   HELLO_VISUAL_PORTFOLIO,
   HELLO_RESUME,
   HELLO_RESUME_FILENAME,
@@ -87,7 +89,7 @@ function CloseIcon() {
       <path
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.9"
         strokeLinecap="round"
         d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"
       />
@@ -132,7 +134,7 @@ function HelloProjectCard({ project, lang, onOpen }) {
       <button type="button" className="hello-project-hit" onClick={() => onOpen(project)}>
         <div className="hello-project-row">
           {project.cover ? (
-            <div className={`hello-thumb${project.thumb ? " is-fill" : ""}${project.thumbImages?.length ? " hello-thumb-stack" : ""}`}>
+            <div className={`hello-thumb${project.thumb ? " is-fill" : ""}${project.thumbPosition ? " hello-thumb-top" : ""}${project.thumbImages?.length ? " hello-thumb-stack" : ""}`}>
               {project.thumbImages?.length ? (
                 <div className="hello-thumb-stack-images">
                   {project.thumbImages.map((source, index) => <img key={source} src={source} alt={index === 0 ? helloText(project.coverAlt, lang) : ""} loading="lazy" decoding="async" />)}
@@ -269,9 +271,16 @@ function HelloProjectSheet({ project, lang, copy, onClose, onOpenPdf }) {
         </div>
         <div className="hello-sheet-body">
           {project.video ? <HelloVideo project={project} copy={copy} /> : null}
-          {!project.video && project.cover ? (
+          {!project.video && project.cover && !project.hideDetailCover ? (
             <div className="hello-sheet-cover">
               <img src={project.cover} alt={helloText(project.coverAlt, lang)} />
+            </div>
+          ) : null}
+          {project.previewImages?.length ? (
+            <div className="hello-sheet-gallery" aria-label={lang === "zh" ? "项目预览图" : "Project previews"}>
+              {project.previewImages.map((image) => (
+                <img key={image.src} src={image.src} alt={helloText(image.alt, lang)} loading="lazy" />
+              ))}
             </div>
           ) : null}
           <p className="hello-lens">{helloText(project.category, lang)}</p>
@@ -291,6 +300,16 @@ function HelloProjectSheet({ project, lang, copy, onClose, onOpenPdf }) {
             </section>
           ) : null}
           {caption ? <p className="hello-sheet-caption">{caption}</p> : null}
+          {project.externalUrl ? (
+            <a
+              className="hello-sheet-pdf hello-sheet-external"
+              href={helloText(project.externalUrl, lang)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {helloText(project.externalLabel, lang)}
+            </a>
+          ) : null}
           {project.href && project.pdfLabel ? (
             <button type="button" className="hello-sheet-pdf" onClick={() => onOpenPdf(project)}>
               {helloText(project.pdfLabel, lang)}
@@ -342,6 +361,7 @@ export function HelloPage() {
   const connectNoteTimer = useRef(null);
   const copy = HELLO_COPY[lang] ?? HELLO_COPY.en;
   const selected = getSelectedProjects();
+  const community = HELLO_COMMUNITY_IDS.map((id) => HELLO_PROJECTS[id]).filter(Boolean);
   const resume = getResumeForLang(lang);
   const wechatValue = getWechatCopyValue();
   const socials = getVisibleSocials(lang).filter((item) => item.id !== "website" && item.id !== "linkedin");
@@ -622,6 +642,21 @@ export function HelloPage() {
             </Link>
           </div>
           <ScrollArrow label={copy.scrollAbout} onClick={() => scrollToId("hello-about")} />
+        </section>
+      ) : null}
+
+      {community.length > 0 ? (
+        <section className="hello-section hello-community" id="hello-community" aria-labelledby="hello-community-title">
+          <div className="hello-section-heading">
+            <p className="hello-kicker" id="hello-community-title">{copy.communityTitle}</p>
+            <span aria-hidden="true">{String(community.length).padStart(2, "0")}</span>
+          </div>
+          <p className="hello-community-lead">{copy.communityLead}</p>
+          <div className="hello-projects">
+            {community.map((project) => (
+              <HelloProjectCard key={project.id} project={project} lang={lang} onOpen={setOpenProject} />
+            ))}
+          </div>
         </section>
       ) : null}
 

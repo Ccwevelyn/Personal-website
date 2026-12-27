@@ -490,6 +490,10 @@ button.hello-project-hit {
   object-fit: cover;
 }
 
+.hello-thumb.is-fill.hello-thumb-top img {
+  object-position: top;
+}
+
 .hello-thumb.hello-thumb-stack {
   align-self: stretch;
   aspect-ratio: auto;
@@ -688,6 +692,17 @@ button.hello-project-hit {
 
 .hello-more-link {
   width: 100%;
+}
+
+.hello-community {
+  padding-top: 0.35rem;
+}
+
+.hello-community-lead {
+  margin: -0.25rem 0 0.85rem;
+  color: var(--hello-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
 }
 
 .hello-section .hello-down {
@@ -932,6 +947,24 @@ html.hello-locked body {
   object-fit: contain;
 }
 
+.hello-sheet-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0 0 0.85rem;
+}
+
+.hello-sheet-gallery img {
+  display: block;
+  width: 100%;
+  height: 18rem;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--hello-line);
+  border-radius: 0.65rem;
+  background: #f3f6f7;
+}
+
 .hello-sheet .hello-video-frame {
   margin: 0 0 0.85rem;
   border-radius: 0.7rem;
@@ -964,6 +997,16 @@ html.hello-locked body {
     height: auto;
     max-height: min(60svh, 40rem);
     object-fit: contain;
+  }
+}
+
+@media (max-width: 520px) {
+  .hello-sheet-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .hello-sheet-gallery img {
+    height: 15rem;
   }
 }
 
@@ -1022,6 +1065,26 @@ html.hello-locked body {
   cursor: pointer;
 }
 
+.hello-sheet-external {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.45rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--hello-ink);
+  border-radius: 999px;
+  background: var(--hello-ink);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.hello-sheet-external:hover,
+.hello-sheet-external:focus-visible {
+  background: transparent;
+  color: var(--hello-ink);
+}
+
 .hello-sheet-pdf::after {
   content: " →";
 }
@@ -1045,14 +1108,30 @@ html.hello-locked body {
   flex: 0 0 auto;
 }
 
-.hello-modal-close {
-  width: 2.35rem;
-  min-width: 2.35rem;
+.hello-modal-bar .hello-modal-close {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  min-width: 2.65rem;
+  min-height: 2.65rem;
   padding: 0 !important;
-  border-radius: 999px !important;
+  border: 1px solid var(--hello-ink);
+  border-radius: 50%;
+  background: var(--hello-paper);
+  color: var(--hello-ink);
+  line-height: 0;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.hello-modal-bar .hello-modal-close:hover,
+.hello-modal-bar .hello-modal-close:focus-visible {
+  background: var(--hello-ink);
+  color: var(--hello-paper);
 }
 
 .hello-modal-close svg {
+  display: block;
   width: 1.05rem;
   height: 1.05rem;
 }

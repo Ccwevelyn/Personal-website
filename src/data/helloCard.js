@@ -124,6 +124,8 @@ export const HELLO_SELECTED_IDS = [
   "isp-online-shopping",
 ];
 
+export const HELLO_COMMUNITY_IDS = ["beenthere-notes"];
+
 export const HELLO_FRONT_IDS = HELLO_SELECTED_IDS;
 
 export const HELLO_FEATURED_ID = null;
@@ -408,6 +410,85 @@ export const HELLO_PROJECTS = {
       en: "Open the design excerpt",
     },
   },
+  "beenthere-notes": {
+    id: "beenthere-notes",
+    cover: "/hello/beenthere-home-full.png",
+    thumb: "/hello/beenthere-home-full.png",
+    thumbPosition: "top",
+    hideDetailCover: true,
+    coverAlt: {
+      zh: "BeenThere Notes 知识共享网站首页",
+      en: "BeenThere Notes knowledge-sharing website home page",
+    },
+    title: {
+      zh: "BeenThere Notes",
+      en: "BeenThere Notes",
+    },
+    category: {
+      zh: "知识共享网站",
+      en: "Knowledge sharing",
+    },
+    meta: {
+      zh: "独立运营 · 持续更新",
+      en: "Independent project · Ongoing",
+    },
+    period: {
+      zh: "持续运营",
+      en: "Ongoing",
+    },
+    summary: {
+      zh: "按年级、学期和课程整理计算机科学学习笔记与申请经验，帮助后来者更快找到实用信息。",
+      en: "A maintained knowledge-sharing site built around my own computer-science class notes, application experience, and practical advice.",
+    },
+    skills: [
+      { zh: "内容架构", en: "Content architecture" },
+      { zh: "网站运营", en: "Site maintenance" },
+    ],
+    contribution: {
+      zh: "独立设计内容结构并持续维护网站。",
+      en: "Designed the information structure and continue to maintain the site independently.",
+    },
+    did: {
+      zh: [
+        "把我自己的课程笔记按年级、学期与课程组织，让访客可以从自己的学习阶段开始浏览。",
+        "整理计算机科学课程资料、考试笔记与实用建议，并提供申请相关内容。",
+        "持续维护中英文页面，并通过网站收集反馈与贡献。",
+      ],
+      en: [
+        "Organised my own class notes by year, semester, and course so visitors can start from their current stage.",
+        "Collected course notes, exam preparation, application guidance, and practical advice in one place.",
+        "Published short course and application walkthrough videos, and keep an email open for questions from junior students.",
+        "Maintain the bilingual site over time and invite feedback and contributions from readers.",
+      ],
+    },
+    cta: "explore",
+    previewImages: [
+      {
+        src: "/hello/beenthere-home-full.png",
+        alt: { zh: "BeenThere Notes 网站首页预览", en: "BeenThere Notes home page preview" },
+      },
+      {
+        src: "/hello/beenthere-walkthrough.png",
+        alt: { zh: "BeenThere Notes 课程介绍视频页面预览", en: "BeenThere Notes course walkthrough preview" },
+      },
+      {
+        src: "/hello/beenthere-notes-full.png",
+        alt: { zh: "BeenThere Notes 课程笔记页预览", en: "BeenThere Notes course notes page preview" },
+      },
+      {
+        src: "/hello/beenthere-application.png",
+        alt: { zh: "BeenThere Notes 申请页面预览", en: "BeenThere Notes application page preview" },
+      },
+    ],
+    externalUrl: {
+      zh: "https://beenthere-note.netlify.app/zh/",
+      en: "https://beenthere-note.netlify.app/en/",
+    },
+    externalLabel: {
+      zh: "打开知识共享网站",
+      en: "Visit BeenThere Notes",
+    },
+  },
 };
 
 export const HELLO_ABOUT = {
@@ -443,6 +524,8 @@ export const HELLO_COPY = {
     visual: "图像作品集",
     openVisual: "查看图像作品集",
     front: "精选作品",
+    communityTitle: "社区与持续项目",
+    communityLead: "一些持续维护、面向他人提供帮助的项目。",
     back: "返回",
     visualLoading: "正在载入…",
     featured: "精选作品",
@@ -493,6 +576,8 @@ export const HELLO_COPY = {
     visual: "Visual portfolio",
     openVisual: "View visual portfolio",
     front: "Selected work",
+    communityTitle: "Community & Ongoing",
+    communityLead: "Projects I keep running to share what I have learned with others.",
     back: "Back",
     visualLoading: "Loading…",
     featured: "Selected work",
