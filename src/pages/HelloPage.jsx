@@ -68,6 +68,62 @@ function PlayIcon() {
   );
 }
 
+function YearPortrait({ lang }) {
+  const zh = lang === "zh";
+  const title = zh ? "「让 AI」总结我的 2026" : "I “Let AI” Sum Up My 2026";
+  const dialog = useRef(null);
+  const film = useRef(null);
+  const notes = useRef(null);
+
+  function watch() {
+    dialog.current.showModal();
+    dialog.current.scrollTop = 0;
+    film.current.play().catch(() => {});
+  }
+
+  return (
+    <>
+      <button type="button" className="portrait-link" onClick={watch} aria-haspopup="dialog">
+        <PlayIcon />
+        <span>{title}</span>
+        <small>{zh ? "年终总结 " : <span>Year in Review · </span>}NEW</small>
+      </button>
+      <dialog ref={dialog} className="portrait-dialog" aria-labelledby="portrait-title"
+        onClose={() => film.current.pause()}>
+        <header>
+          <strong id="portrait-title">{title}</strong>
+          <button type="button" aria-label={zh ? "关闭短片" : "Close film"} onClick={() => dialog.current.close()}>×</button>
+        </header>
+        <video ref={film} controls playsInline preload="none"
+          src={zh ? "/hello/portrait-2026.mp4" : "/hello/portrait-2026-en.mp4"}
+          aria-label={title} onEnded={() => { notes.current.open = true; }} />
+        <details ref={notes}>
+          <summary>{zh ? "创作手记" : "Director’s note"}</summary>
+          {zh ? <>
+          <p>写这份年终总结时，我问了 AI 一个很流行的问题。「根据我们过去的聊天记录，你觉得我是个怎样的人？」</p>
+          <p>它记得我改过多少次简历。可我和朋友去野餐的那个下午，如果我从没提过，它又怎么会知道？</p>
+          <p>于是我给它写了一个角色。片中的 AI 能翻我的相册、看我的朋友圈，连我在新西兰跳伞的照片都找得到。现实里，这些片段都是我一张张挑给它看的。</p>
+          <p>看到那张照片，它说我勇敢。其实，连「勇敢」这个词，都是我教它说的。</p>
+          <p>这也是情感计算让我着迷的地方。即使机器能从表情里读出兴奋或恐惧，它能知道纵身一跃的那一刻，对我意味着什么吗？从猜测一瞬间的感受，到断言我是怎样的人，中间还隔着多远？</p>
+          <p>我和 AI 一起写代码、调镜头，反复推敲光标该停在哪里，一句回答该晚几秒出现。最后，我让它翻到我们制作这支短片的对话，发现自己也在按剧本演出。</p>
+          <p>等它终于要给我下定义时，我按下了「停止生成」。</p>
+          <p><strong>我愿意让 AI 帮我讲述这一年。至于我是谁，我想留给自己慢慢回答。</strong></p>
+          </> : <>
+          <p>At the end of 2026, I asked AI a question I’d seen people asking all year. “Based on all our conversations, what kind of person do you think I am?”</p>
+          <p>It remembered how many times I’d rewritten my CV. But how could it know about that afternoon I spent picnicking with friends if I’d never mentioned it?</p>
+          <p>So I wrote it a part. In the film, AI can scroll through my camera roll and my social feeds. It even finds a photo of me skydiving in New Zealand. In real life, I picked out every one of those images myself.</p>
+          <p>It sees the photo and calls me brave. I gave it that word, too.</p>
+          <p>That’s what draws me to affective computing. Even if a machine can read excitement or fear on my face, can it tell what that jump meant to me? How far is it from guessing what I felt for a moment to deciding who I am?</p>
+          <p>I worked with AI to write the code and choreograph the camera moves. I directed where the cursor would pause and how long each reply would take. Then I had AI find the conversation where we made this film and discover it had been following a script.</p>
+          <p>Just as it was about to tell me who I was, I clicked “Stop generating.”</p>
+          <p><strong>I’ll let AI help me tell the story of my year. Who I am is a question I’d like to take my time answering for myself.</strong></p>
+          </>}
+        </details>
+      </dialog>
+    </>
+  );
+}
+
 function ChevronDownIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -607,6 +663,7 @@ export function HelloPage() {
               {copy.openVisual}
             </button>
           ) : null}
+          <YearPortrait key={lang} lang={lang} />
         </div>
 
         <p className={`hello-toast${connectNote ? " is-on" : ""}`} aria-live="polite">

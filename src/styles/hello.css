@@ -1,5 +1,68 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap");
 
+.portrait-link, .portrait-dialog header button {
+  border: none;
+  background: transparent;
+  color: var(--hello-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.portrait-link {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .6rem 0;
+  font-size: clamp(.78rem, 4vw, .88rem);
+  font-weight: 600;
+}
+.portrait-link svg {
+  width: 1.6rem;
+  border-radius: 50%;
+  color: white;
+  background: var(--hello-ink);
+}
+.portrait-link small {
+  padding: .15rem .45rem;
+  border-radius: 1rem;
+  background: #fce9e3;
+  color: #a43e24;
+  font-size: .68rem;
+  white-space: nowrap;
+}
+.portrait-link:hover > span { text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 425px) {
+  .portrait-link small span { display: none; }
+}
+html:has(.portrait-dialog[open]) { overflow: hidden; }
+.portrait-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(56rem, 94vw);
+  max-height: 92dvh;
+  border: none;
+  border-radius: 1rem;
+  background: white;
+  color: var(--hello-ink);
+  text-align: left;
+  overscroll-behavior: contain;
+}
+.portrait-dialog::backdrop { background: rgb(5 26 36 / 65%); }
+.portrait-dialog header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .45rem 1rem;
+}
+.portrait-dialog header button { font-size: 1.5rem; width: 44px; height: 44px; }
+.portrait-dialog video { display: block; width: 100%; aspect-ratio: 16/9; max-height: 62dvh; background: black; }
+.portrait-dialog details { padding: 1.2rem clamp(1.2rem, 6vw, 5rem); line-height: 1.95; }
+.portrait-dialog summary { cursor: pointer; font-weight: 600; }
+.portrait-dialog p { margin: 1em 0; }
+
 html.hello-mode {
   color-scheme: light;
   background: #fafafa;
