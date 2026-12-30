@@ -343,6 +343,27 @@ const FILM_AIGC_GROUP = {
   accentClass: "portfolio-block-pink",
   projects: [
     {
+      id: "year-in-review-2026",
+      isNew: true,
+      title: "I ‘Let AI’ Sum Up My 2026",
+      format: "Video Essay / Human–AI Interaction",
+      focus: "Who gets the final word on who I am?",
+      cover: "/portfolio/year-in-review-2026/cover.jpg?v=en",
+      coverAlt: "ChatGPT screen asking what kind of person I am after a year of conversations",
+      coverPlay: true,
+      summary:
+        "An AI follows my digital traces through a year of work and life, trying to answer who I am. As the story unfolds, the question shifts to who controls the evidence and the answer.",
+      video: "/hello/portrait-2026-en.mp4",
+      modalType: "year-in-review",
+      process:
+        "I planned the story and edited its rhythm, using AI to build the browsing and chat scenes. I selected the material, directed the cursor and camera movement, shaped the replies, and worked with the original clips and sound to make the search feel alive.",
+      concept: [
+        "The film begins with a familiar year-end question: after reading our chats, what kind of person does AI think I am? It appears to find more evidence in my website, social posts, and photos. Even this fuller picture is staged. I chose the memories it could inspect and guided words such as ‘brave’ and ‘creative’ into its response.",
+        "That makes the piece a question about affective computing as much as a personal recap. A system may infer an emotion from a moment, but it cannot know everything that moment means to me. Its account of a person is still an interpretation of what it was given.",
+        "At the end, the AI discovers the conversation in which I directed this very film. Just as it is about to define me, I stop the generation. I want to use AI to help tell my story while keeping the final say over who I am.",
+      ],
+    },
+    {
       id: "until-later",
       isNew: true,
       title: "Until Later",
@@ -429,7 +450,9 @@ export const PROJECT_SECTIONS = [
       },
       {
         title: "Film & interaction",
+        firstCardSpan: true,
         projects: [
+          projectById("year-in-review-2026"),
           projectById("until-later"),
           projectById("silence-love"),
         ].filter(Boolean),

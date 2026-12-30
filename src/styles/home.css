@@ -2664,6 +2664,10 @@ html.has-site-cursor .writing-sample-backdrop * {
   cursor: pointer;
 }
 
+.portfolio-modal-year-review header {
+  padding-right: 5rem;
+}
+
 .portfolio-modal header p {
   margin: 0.55rem 0 0;
   color: var(--text-soft);

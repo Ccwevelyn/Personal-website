@@ -261,6 +261,19 @@ vocab-app/
 
 ## Film & interaction
 
+## I ‘Let AI’ Sum Up My 2026
+Section: Film & interaction
+ID: year-in-review-2026
+
+**Format:** Video Essay / Human–AI Interaction
+
+**Focus:** Who gets the final word on who I am?
+
+**Summary:** An AI follows my digital traces through a year of work and life, trying to answer who I am. As the story unfolds, the question shifts to who controls the evidence and the answer.
+
+
+---
+
 ## Until Later
 Section: Film & interaction
 ID: until-later

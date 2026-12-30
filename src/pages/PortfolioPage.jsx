@@ -230,6 +230,7 @@ function ProjectModal({ project, onClose }) {
   const isCurrency = project.modalType === "currency";
   const isIspShopping = project.modalType === "isp-shopping";
   const isUntilLater = project.modalType === "until-later";
+  const isYearReview = project.modalType === "year-in-review";
   const hasStoryScroll =
     project.mediaLayout === "story-scroll" &&
     Array.isArray(project.storyBlocks) &&
@@ -288,7 +289,7 @@ function ProjectModal({ project, onClose }) {
         />
       ) : null}
       <div className="portfolio-modal-backdrop" role="dialog" aria-modal="true">
-        <div className="portfolio-modal">
+        <div className={`portfolio-modal${isYearReview ? " portfolio-modal-year-review" : ""}`}>
           <button type="button" className="portfolio-modal-close" onClick={onClose}>
             Close
           </button>
@@ -314,7 +315,24 @@ function ProjectModal({ project, onClose }) {
             </nav>
           ) : null}
 
-          {isIspShopping && activeTab === "leadership" ? (
+          {isYearReview ? (
+            <>
+              <section className="portfolio-modal-section">
+                <h3 className="portfolio-modal-section-title">Film</h3>
+                <div className="portfolio-modal-video">
+                  <video src={project.video} controls preload="metadata" playsInline poster={project.cover} />
+                </div>
+              </section>
+              <section className="portfolio-modal-text">
+                <h3>Director’s note</h3>
+                {project.concept.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </section>
+              <section className="portfolio-modal-text">
+                <h3>Making the film</h3>
+                <p>{project.process}</p>
+              </section>
+            </>
+          ) : isIspShopping && activeTab === "leadership" ? (
             <section className="portfolio-modal-thoughts portfolio-modal-split portfolio-leadership-panel">
                 <p className="portfolio-modal-role">
                   <span>Role</span> {project.role}
